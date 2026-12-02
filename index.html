@@ -220,7 +220,7 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            max-width: 360px;
+            max-width: 370px;
         }
         .toast-alerta {
             background-color: #1b4332;
@@ -228,7 +228,7 @@
             border-left: 6px solid #52b788;
             padding: 14px 16px;
             border-radius: 8px;
-            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
             display: flex;
             justify-content: space-between;
             align-items: flex-start;
@@ -237,7 +237,7 @@
         }
         .toast-alerta strong {
             display: block;
-            font-size: 13px;
+            font-size: 14px;
             color: #95d5b2;
             margin-bottom: 4px;
         }
@@ -491,8 +491,19 @@
         const API_URL = "https://script.google.com/macros/s/AKfycbz4673aZVdvwuvkPYBW0hpM1va1urHN9xfKNnyU5MYe_pjszNbtK1U2AobmNCY-eA0POg/exec";
         const SENHA_MESTRE_ADM = "coopanest2026"; 
 
-        let primeiraCargaConcluida = false;
+        const STORAGE_NOTIF_KEY = "coopanest_ultimo_visto_por_periodo";
         let contagemAnteriorPorPeriodo = {};
+        try {
+            contagemAnteriorPorPeriodo = JSON.parse(localStorage.getItem(STORAGE_NOTIF_KEY) || "{}");
+        } catch (e) {
+            contagemAnteriorPorPeriodo = {};
+        }
+
+        function salvarContagemVista() {
+            try {
+                localStorage.setItem(STORAGE_NOTIF_KEY, JSON.stringify(contagemAnteriorPorPeriodo));
+            } catch (e) {}
+        }
 
         function atualizarBotaoNotificacao() {
             const btn = document.getElementById('btnPermissaoNotif');
@@ -513,13 +524,13 @@
 
         function solicitarPermissaoNotificacao() {
             if (!("Notification" in window)) {
-                notificarNovoLancamento("Aviso na tela ativado", "Seu navegador exibirá os alertas visuais e sonoros dentro do sistema.");
+                notificarNovoLancamento("Você tem um novo lançamento", "O alerta visual e sonoro já está ativo na tela.");
                 return;
             }
             Notification.requestPermission().then(function(permissao) {
                 atualizarBotaoNotificacao();
                 if (permissao === "granted") {
-                    notificarNovoLancamento("Notificações ativadas", "Você será avisado a cada novo lançamento para complementar a baixa.");
+                    notificarNovoLancamento("Você tem um novo lançamento", "Avisos ativados! Você será alertado a cada novo lançamento.");
                 }
             });
         }
@@ -543,13 +554,14 @@
         }
 
         function notificarNovoLancamento(titulo, mensagem) {
+            const textoTitulo = titulo || "Você tem um novo lançamento";
             const container = document.getElementById('toastContainer');
             if (container) {
                 const toast = document.createElement('div');
                 toast.className = 'toast-alerta';
                 toast.innerHTML = `
                     <div>
-                        <strong>🔔 ${titulo}</strong>
+                        <strong>🔔 ${textoTitulo}</strong>
                         <p>${mensagem}</p>
                     </div>
                     <button type="button" class="toast-fechar" title="Fechar aviso" onclick="this.parentElement.remove()">×</button>
@@ -557,14 +569,14 @@
                 container.appendChild(toast);
                 setTimeout(() => {
                     if (toast.parentElement) toast.remove();
-                }, 8000);
+                }, 9000);
             }
 
             tocarSomNotificacao();
 
             if ("Notification" in window && Notification.permission === "granted") {
                 try {
-                    new Notification(titulo, {
+                    new Notification(textoTitulo, {
                         body: mensagem,
                         icon: "favicon.png?v=5"
                     });
@@ -686,27 +698,42 @@
             listaConvenios.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }));
         }
 
+        function usuarioEstaEditandoLinha() {
+            let elementoAtivo = document.activeElement;
+            return Boolean(
+                elementoAtivo &&
+                elementoAtivo.id &&
+                (
+                    elementoAtivo.id.startsWith('cob_') ||
+                    elementoAtivo.id.startsWith('rec_') ||
+                    elementoAtivo.id.startsWith('baix_') ||
+                    elementoAtivo.id.startsWith('obs_') ||
+                    elementoAtivo.id.startsWith('tipo_')
+                )
+            );
+        }
+
         function verificarNovosLancamentosRemotos() {
             const listaPeriodo = baseDadosBaixas[periodoAtual] || [];
             const qtdAtual = listaPeriodo.length;
             const qtdAnterior = contagemAnteriorPorPeriodo[periodoAtual];
 
-            if (primeiraCargaConcluida && typeof qtdAnterior === "number" && qtdAtual > qtdAnterior) {
+            if (typeof qtdAnterior === "number" && qtdAtual > qtdAnterior) {
                 const diferenca = qtdAtual - qtdAnterior;
                 const ultimo = listaPeriodo[qtdAtual - 1];
                 const detalhe = ultimo
-                    ? `${ultimo.convenio} — NF ${ultimo.notaFiscal} (${formatarMoeda(ultimo.vlrBruto)})`
-                    : `${diferenca} novo(s) registro(s) no período ${periodoAtual}.`;
+                    ? `${ultimo.convenio} • NF ${ultimo.notaFiscal} • ${formatarMoeda(ultimo.vlrBruto)}`
+                    : `${diferenca} novo(s) lançamento(s) no período ${periodoAtual}.`;
                 notificarNovoLancamento(
-                    `Novo${diferenca > 1 ? 's' : ''} lançamento${diferenca > 1 ? 's' : ''} (${diferenca})`,
-                    `${detalhe} — Pronto para complementar a baixa.`
+                    "Você tem um novo lançamento",
+                    `${detalhe}${diferenca > 1 ? ` (+${diferenca} no período)` : ''}`
                 );
             }
 
             Object.keys(baseDadosBaixas).forEach(per => {
                 contagemAnteriorPorPeriodo[per] = baseDadosBaixas[per].length;
             });
-            primeiraCargaConcluida = true;
+            salvarContagemVista();
         }
 
         function carregarDadosNuvem() {
@@ -774,7 +801,9 @@
                     inicializarPeriodos();
                     carregarSelectConvenios();
                     atualizarTabelaConvenios();
-                    atualizarTabelaBaixas();
+                    if (!usuarioEstaEditandoLinha()) {
+                        atualizarTabelaBaixas();
+                    }
                     document.getElementById('statusSync').innerText = "Sincronizado";
                 } catch (err) {
                     console.error(err);
@@ -1110,11 +1139,12 @@
             };
             regs.push(item);
             contagemAnteriorPorPeriodo[periodoAtual] = regs.length;
+            salvarContagemVista();
             this.reset();
             atualizarTabelaBaixas();
             notificarNovoLancamento(
-                "Novo lançamento registrado",
-                `${item.convenio} • NF ${item.notaFiscal} • Bruto ${formatarMoeda(item.vlrBruto)} — Complemente a baixa.`
+                "Você tem um novo lançamento",
+                `${item.convenio} • NF ${item.notaFiscal} • Bruto ${formatarMoeda(item.vlrBruto)}`
             );
             enviarDadosNuvem({
                 action: "salvarBaixa",
@@ -1198,6 +1228,7 @@
                 let itemId = regs[index].id;
                 regs.splice(index, 1);
                 contagemAnteriorPorPeriodo[periodoAtual] = regs.length;
+                salvarContagemVista();
                 enviarDadosNuvem({ action: "excluirBaixa", id: itemId }, function() {
                     alert("Registro excluído com sucesso.");
                     carregarDadosNuvem();
@@ -1218,8 +1249,7 @@
             const tbody = document.querySelector('#tabelaBaixas tbody');
             if(!tbody) return;
 
-            let elementoAtivo = document.activeElement;
-            if (elementoAtivo && elementoAtivo.id && (elementoAtivo.id.startsWith('cob_') || elementoAtivo.id.startsWith('rec_') || elementoAtivo.id.startsWith('baix_') || elementoAtivo.id.startsWith('obs_') || elementoAtivo.id.startsWith('tipo_'))) {
+            if (usuarioEstaEditandoLinha()) {
                 return;
             }
 
@@ -1376,6 +1406,11 @@
         // Inicializar com segurança
         atualizarBotaoNotificacao();
         carregarDadosNuvem();
+        setInterval(function() {
+            if (!document.hidden) {
+                carregarDadosNuvem();
+            }
+        }, 25000);
     </script>
 </body>
 </html>
