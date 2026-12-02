@@ -210,9 +210,61 @@
             padding: 4px;
             font-size: 12px;
         }
+
+        /* Notificação de Novo Lançamento */
+        #toastContainer {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 360px;
+        }
+        .toast-alerta {
+            background-color: #1b4332;
+            color: #ffffff;
+            border-left: 6px solid #52b788;
+            padding: 14px 16px;
+            border-radius: 8px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+            animation: slideInToast 0.25s ease-out;
+        }
+        .toast-alerta strong {
+            display: block;
+            font-size: 13px;
+            color: #95d5b2;
+            margin-bottom: 4px;
+        }
+        .toast-alerta p {
+            margin: 0;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+        .toast-fechar {
+            background: transparent;
+            border: none;
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0 4px;
+            line-height: 1;
+        }
+        @keyframes slideInToast {
+            from { transform: translateX(30px); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
     </style>
 </head>
 <body>
+
+    <div id="toastContainer"></div>
 
     <header>
         <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
@@ -225,7 +277,8 @@
                 <button onclick="abrirPeriodoAtual()" id="btnAbrirPeriodo" style="background:#2a9d8f; color:white; font-weight:bold; cursor:pointer;" title="Abrir período fechado com senha adm">🔓 Abrir Período</button>
             </div>
         </div>
-        <div style="display:flex; align-items:center; gap:10px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <button type="button" id="btnPermissaoNotif" onclick="solicitarPermissaoNotificacao()" style="background:rgba(255,255,255,0.18); color:white; border:1px solid rgba(255,255,255,0.35); padding:4px 9px; border-radius:12px; font-size:11px; cursor:pointer;">🔔 Ativar Avisos</button>
             <span id="statusSync" class="status-sync">Sincronizando...</span>
             <span>Gestão de Baixas</span>
         </div>
@@ -438,6 +491,87 @@
         const API_URL = "https://script.google.com/macros/s/AKfycbz4673aZVdvwuvkPYBW0hpM1va1urHN9xfKNnyU5MYe_pjszNbtK1U2AobmNCY-eA0POg/exec";
         const SENHA_MESTRE_ADM = "coopanest2026"; 
 
+        let primeiraCargaConcluida = false;
+        let contagemAnteriorPorPeriodo = {};
+
+        function atualizarBotaoNotificacao() {
+            const btn = document.getElementById('btnPermissaoNotif');
+            if (!btn) return;
+            if (!("Notification" in window)) {
+                btn.textContent = "🔔 Aviso na Tela Ativo";
+                return;
+            }
+            if (Notification.permission === "granted") {
+                btn.textContent = "🔔 Avisos Ativos";
+                btn.style.background = "rgba(82, 183, 136, 0.35)";
+            } else if (Notification.permission === "denied") {
+                btn.textContent = "🔕 Avisos Bloqueados";
+            } else {
+                btn.textContent = "🔔 Ativar Avisos";
+            }
+        }
+
+        function solicitarPermissaoNotificacao() {
+            if (!("Notification" in window)) {
+                notificarNovoLancamento("Aviso na tela ativado", "Seu navegador exibirá os alertas visuais e sonoros dentro do sistema.");
+                return;
+            }
+            Notification.requestPermission().then(function(permissao) {
+                atualizarBotaoNotificacao();
+                if (permissao === "granted") {
+                    notificarNovoLancamento("Notificações ativadas", "Você será avisado a cada novo lançamento para complementar a baixa.");
+                }
+            });
+        }
+
+        function tocarSomNotificacao() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = new AudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = "sine";
+                osc.frequency.setValueAtTime(880, ctx.currentTime);
+                gain.gain.setValueAtTime(0.08, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.25);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start();
+                osc.stop(ctx.currentTime + 0.25);
+            } catch (e) {}
+        }
+
+        function notificarNovoLancamento(titulo, mensagem) {
+            const container = document.getElementById('toastContainer');
+            if (container) {
+                const toast = document.createElement('div');
+                toast.className = 'toast-alerta';
+                toast.innerHTML = `
+                    <div>
+                        <strong>🔔 ${titulo}</strong>
+                        <p>${mensagem}</p>
+                    </div>
+                    <button type="button" class="toast-fechar" title="Fechar aviso" onclick="this.parentElement.remove()">×</button>
+                `;
+                container.appendChild(toast);
+                setTimeout(() => {
+                    if (toast.parentElement) toast.remove();
+                }, 8000);
+            }
+
+            tocarSomNotificacao();
+
+            if ("Notification" in window && Notification.permission === "granted") {
+                try {
+                    new Notification(titulo, {
+                        body: mensagem,
+                        icon: "favicon.png?v=5"
+                    });
+                } catch (e) {}
+            }
+        }
+
         function formatarDataBR(dataStr) {
             if (!dataStr) return '';
             let limpa = dataStr.toString().split('T')[0];
@@ -552,6 +686,29 @@
             listaConvenios.sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR', { sensitivity: 'base' }));
         }
 
+        function verificarNovosLancamentosRemotos() {
+            const listaPeriodo = baseDadosBaixas[periodoAtual] || [];
+            const qtdAtual = listaPeriodo.length;
+            const qtdAnterior = contagemAnteriorPorPeriodo[periodoAtual];
+
+            if (primeiraCargaConcluida && typeof qtdAnterior === "number" && qtdAtual > qtdAnterior) {
+                const diferenca = qtdAtual - qtdAnterior;
+                const ultimo = listaPeriodo[qtdAtual - 1];
+                const detalhe = ultimo
+                    ? `${ultimo.convenio} — NF ${ultimo.notaFiscal} (${formatarMoeda(ultimo.vlrBruto)})`
+                    : `${diferenca} novo(s) registro(s) no período ${periodoAtual}.`;
+                notificarNovoLancamento(
+                    `Novo${diferenca > 1 ? 's' : ''} lançamento${diferenca > 1 ? 's' : ''} (${diferenca})`,
+                    `${detalhe} — Pronto para complementar a baixa.`
+                );
+            }
+
+            Object.keys(baseDadosBaixas).forEach(per => {
+                contagemAnteriorPorPeriodo[per] = baseDadosBaixas[per].length;
+            });
+            primeiraCargaConcluida = true;
+        }
+
         function carregarDadosNuvem() {
             if(API_URL.includes("SUA_URL_DO_GOOGLE_APPS_SCRIPT_AQUI")) {
                 document.getElementById('statusSync').innerText = "Modo Local";
@@ -613,6 +770,7 @@
                         }
                     }
 
+                    verificarNovosLancamentosRemotos();
                     inicializarPeriodos();
                     carregarSelectConvenios();
                     atualizarTabelaConvenios();
@@ -951,14 +1109,18 @@
                 tipo: 'Produção', cobrado: 0, recebido: 0, glosa: 0, baixado: 0, difBaixa: 0, obs: ''
             };
             regs.push(item);
+            contagemAnteriorPorPeriodo[periodoAtual] = regs.length;
             this.reset();
             atualizarTabelaBaixas();
+            notificarNovoLancamento(
+                "Novo lançamento registrado",
+                `${item.convenio} • NF ${item.notaFiscal} • Bruto ${formatarMoeda(item.vlrBruto)} — Complemente a baixa.`
+            );
             enviarDadosNuvem({
                 action: "salvarBaixa",
                 periodo: periodoAtual,
                 item: item
             }, function() {
-                alert('Lançamento salvo e sincronizado com a nuvem!');
                 carregarDadosNuvem();
             });
         });
@@ -1035,6 +1197,7 @@
                 let regs = obterRegistrosAtuais();
                 let itemId = regs[index].id;
                 regs.splice(index, 1);
+                contagemAnteriorPorPeriodo[periodoAtual] = regs.length;
                 enviarDadosNuvem({ action: "excluirBaixa", id: itemId }, function() {
                     alert("Registro excluído com sucesso.");
                     carregarDadosNuvem();
@@ -1211,6 +1374,7 @@
         }
 
         // Inicializar com segurança
+        atualizarBotaoNotificacao();
         carregarDadosNuvem();
     </script>
 </body>
