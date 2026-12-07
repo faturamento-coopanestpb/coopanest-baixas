@@ -56,6 +56,228 @@
             padding: 3px 8px;
             border-radius: 12px;
         }
+
+        /* Sininho de Notificações */
+        .bell-btn {
+            position: relative;
+            width: 34px;
+            height: 34px;
+            border-radius: 9px;
+            border: 1px solid rgba(255,255,255,0.28);
+            background: #ffffff;
+            color: #4a5568;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .bell-btn:hover {
+            background: #f1f5f9;
+            transform: translateY(-1px);
+        }
+        .bell-btn svg {
+            width: 18px;
+            height: 18px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+        .bell-badge {
+            position: absolute;
+            top: -6px;
+            right: -6px;
+            min-width: 18px;
+            height: 18px;
+            padding: 0 5px;
+            border-radius: 999px;
+            background: #e11d48;
+            color: #ffffff;
+            font-size: 10px;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            box-shadow: 0 2px 6px rgba(225, 29, 72, 0.45);
+        }
+        .bell-badge.hidden {
+            display: none;
+        }
+
+        /* Gaveta Vertical de Notificações */
+        .notif-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.35);
+            z-index: 10000;
+            display: none;
+        }
+        .notif-backdrop.open {
+            display: block;
+        }
+        .notif-drawer {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 410px;
+            max-width: 100vw;
+            height: 100vh;
+            background: #ffffff;
+            box-shadow: -8px 0 28px rgba(15, 23, 42, 0.18);
+            z-index: 10001;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: transform 0.22s ease-out;
+        }
+        .notif-drawer.open {
+            transform: translateX(0);
+        }
+        .notif-header {
+            padding: 18px 20px 14px;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+        .notif-header h2 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e293b;
+        }
+        .notif-header p {
+            margin: 3px 0 0;
+            font-size: 12px;
+            color: #64748b;
+        }
+        .notif-actions {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-mark-all {
+            background: #ffffff;
+            color: #1e293b;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            padding: 6px 10px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .btn-mark-all:hover {
+            background: #f8fafc;
+        }
+        .btn-close-drawer {
+            width: 30px;
+            height: 30px;
+            border-radius: 7px;
+            border: 1px solid #e2e8f0;
+            background: #ffffff;
+            color: #475569;
+            font-size: 17px;
+            line-height: 1;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-close-drawer:hover {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+        .notif-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 14px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background: #f8fafc;
+        }
+        .notif-item {
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease;
+        }
+        .notif-item:hover {
+            border-color: #94a3b8;
+            background: #fcfdfd;
+        }
+        .notif-info-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 999px;
+            color: #334155;
+            font-family: Georgia, serif;
+            font-weight: 700;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        .notif-body {
+            flex: 1;
+            min-width: 0;
+        }
+        .notif-title-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+        .notif-title {
+            font-size: 13px;
+            font-weight: 700;
+            color: #1e293b;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .notif-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: #e11d48;
+            display: inline-block;
+            flex-shrink: 0;
+        }
+        .notif-time {
+            font-size: 11px;
+            color: #64748b;
+            white-space: nowrap;
+        }
+        .notif-desc {
+            margin: 4px 0 0;
+            font-size: 12px;
+            color: #475569;
+            line-height: 1.35;
+        }
+        .notif-empty {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            padding: 40px 16px;
+            background: #ffffff;
+            border: 1px dashed #cbd5e1;
+            border-radius: 10px;
+        }
+
         .tabs {
             display: flex;
             gap: 10px;
@@ -266,6 +488,21 @@
 
     <div id="toastContainer"></div>
 
+    <div id="notifBackdrop" class="notif-backdrop" onclick="fecharGavetaNotificacoes()"></div>
+    <aside id="notifDrawer" class="notif-drawer" aria-label="Painel de Notificações">
+        <div class="notif-header">
+            <div>
+                <h2>Notificações</h2>
+                <p>Eventos e avisos do sistema</p>
+            </div>
+            <div class="notif-actions">
+                <button type="button" class="btn-mark-all" onclick="marcarTodasComoLidas()">✓ Marcar todas como lidas</button>
+                <button type="button" class="btn-close-drawer" title="Fechar" onclick="fecharGavetaNotificacoes()">×</button>
+            </div>
+        </div>
+        <div id="notifList" class="notif-list"></div>
+    </aside>
+
     <header>
         <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
             <h1>Coopanest-PB</h1>
@@ -279,6 +516,13 @@
         </div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
             <button type="button" id="btnPermissaoNotif" onclick="solicitarPermissaoNotificacao()" style="background:rgba(255,255,255,0.18); color:white; border:1px solid rgba(255,255,255,0.35); padding:4px 9px; border-radius:12px; font-size:11px; cursor:pointer;">🔔 Ativar Avisos</button>
+            <button type="button" id="btnSininho" class="bell-btn" title="Notificações não lidas" onclick="alternarGavetaNotificacoes()">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                </svg>
+                <span id="badgeSininho" class="bell-badge hidden">0</span>
+            </button>
             <span id="statusSync" class="status-sync">Sincronizando...</span>
             <span>Gestão de Baixas</span>
         </div>
@@ -492,6 +736,8 @@
         const SENHA_MESTRE_ADM = "coopanest2026"; 
 
         const STORAGE_NOTIF_KEY = "coopanest_ultimo_visto_por_periodo";
+        const STORAGE_NAO_LIDAS_KEY = "coopanest_notificacoes_nao_lidas";
+
         let contagemAnteriorPorPeriodo = {};
         try {
             contagemAnteriorPorPeriodo = JSON.parse(localStorage.getItem(STORAGE_NOTIF_KEY) || "{}");
@@ -499,10 +745,119 @@
             contagemAnteriorPorPeriodo = {};
         }
 
+        let notificacoesNaoLidas = [];
+        try {
+            notificacoesNaoLidas = JSON.parse(localStorage.getItem(STORAGE_NAO_LIDAS_KEY) || "[]");
+            if (!Array.isArray(notificacoesNaoLidas)) notificacoesNaoLidas = [];
+        } catch (e) {
+            notificacoesNaoLidas = [];
+        }
+
         function salvarContagemVista() {
             try {
                 localStorage.setItem(STORAGE_NOTIF_KEY, JSON.stringify(contagemAnteriorPorPeriodo));
             } catch (e) {}
+        }
+
+        function salvarNotificacoesNaoLidas() {
+            try {
+                localStorage.setItem(STORAGE_NAO_LIDAS_KEY, JSON.stringify(notificacoesNaoLidas));
+            } catch (e) {}
+        }
+
+        function formatarDataHoraNotificacao(dataObj) {
+            const d = dataObj || new Date();
+            const dia = String(d.getDate()).padStart(2, '0');
+            const mes = String(d.getMonth() + 1).padStart(2, '0');
+            const hora = String(d.getHours()).padStart(2, '0');
+            const min = String(d.getMinutes()).padStart(2, '0');
+            return `${dia}/${mes} ${hora}:${min}`;
+        }
+
+        function atualizarSininhoELista() {
+            const badge = document.getElementById('badgeSininho');
+            const listaEl = document.getElementById('notifList');
+            const qtd = notificacoesNaoLidas.length;
+
+            if (badge) {
+                badge.textContent = qtd > 99 ? "99+" : String(qtd);
+                badge.classList.toggle('hidden', qtd === 0);
+            }
+
+            if (!listaEl) return;
+            listaEl.innerHTML = '';
+
+            if (qtd === 0) {
+                listaEl.innerHTML = `<div class="notif-empty">Nenhuma notificação não lida no momento.</div>`;
+                return;
+            }
+
+            notificacoesNaoLidas.forEach((notif) => {
+                const card = document.createElement('div');
+                card.className = 'notif-item';
+                card.title = "Clique para marcar como lida";
+                card.onclick = function() {
+                    marcarNotificacaoComoLida(notif.id);
+                };
+                card.innerHTML = `
+                    <span class="notif-info-icon" aria-hidden="true">i</span>
+                    <div class="notif-body">
+                        <div class="notif-title-row">
+                            <span class="notif-title">${notif.titulo}<span class="notif-dot"></span></span>
+                            <span class="notif-time">${notif.dataHora}</span>
+                        </div>
+                        <p class="notif-desc">${notif.descricao}</p>
+                    </div>
+                `;
+                listaEl.appendChild(card);
+            });
+        }
+
+        function adicionarNotificacaoNaoLida(titulo, descricao) {
+            const nova = {
+                id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                titulo: titulo || "Você tem um novo lançamento",
+                descricao: descricao || "Novo lançamento registrado no sistema.",
+                dataHora: formatarDataHoraNotificacao(new Date())
+            };
+            notificacoesNaoLidas.unshift(nova);
+            if (notificacoesNaoLidas.length > 100) {
+                notificacoesNaoLidas = notificacoesNaoLidas.slice(0, 100);
+            }
+            salvarNotificacoesNaoLidas();
+            atualizarSininhoELista();
+        }
+
+        function marcarNotificacaoComoLida(id) {
+            notificacoesNaoLidas = notificacoesNaoLidas.filter(item => item.id !== id);
+            salvarNotificacoesNaoLidas();
+            atualizarSininhoELista();
+        }
+
+        function marcarTodasComoLidas() {
+            notificacoesNaoLidas = [];
+            salvarNotificacoesNaoLidas();
+            atualizarSininhoELista();
+        }
+
+        function abrirGavetaNotificacoes() {
+            atualizarSininhoELista();
+            document.getElementById('notifBackdrop').classList.add('open');
+            document.getElementById('notifDrawer').classList.add('open');
+        }
+
+        function fecharGavetaNotificacoes() {
+            document.getElementById('notifBackdrop').classList.remove('open');
+            document.getElementById('notifDrawer').classList.remove('open');
+        }
+
+        function alternarGavetaNotificacoes() {
+            const drawer = document.getElementById('notifDrawer');
+            if (drawer.classList.contains('open')) {
+                fecharGavetaNotificacoes();
+            } else {
+                abrirGavetaNotificacoes();
+            }
         }
 
         function atualizarBotaoNotificacao() {
@@ -555,6 +910,8 @@
 
         function notificarNovoLancamento(titulo, mensagem) {
             const textoTitulo = titulo || "Você tem um novo lançamento";
+            adicionarNotificacaoNaoLida(textoTitulo, mensagem);
+
             const container = document.getElementById('toastContainer');
             if (container) {
                 const toast = document.createElement('div');
@@ -1405,6 +1762,7 @@
 
         // Inicializar com segurança
         atualizarBotaoNotificacao();
+        atualizarSininhoELista();
         carregarDadosNuvem();
         setInterval(function() {
             if (!document.hidden) {
