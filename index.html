@@ -766,12 +766,29 @@
         }
 
         function formatarDataHoraNotificacao(dataObj) {
-            const d = dataObj || new Date();
+            const d = dataObj instanceof Date && !isNaN(dataObj.getTime()) ? dataObj : new Date();
             const dia = String(d.getDate()).padStart(2, '0');
             const mes = String(d.getMonth() + 1).padStart(2, '0');
             const hora = String(d.getHours()).padStart(2, '0');
             const min = String(d.getMinutes()).padStart(2, '0');
             return `${dia}/${mes} ${hora}:${min}`;
+        }
+
+        function obterDataHoraLancamento(item) {
+            if (item && item.id !== undefined && item.id !== null) {
+                const timestampNum = Number(item.id);
+                if (!isNaN(timestampNum) && timestampNum > 1577836800000) {
+                    return formatarDataHoraNotificacao(new Date(timestampNum));
+                }
+            }
+            if (item && item.dataRec) {
+                const limpa = item.dataRec.toString().split('T')[0];
+                const partes = limpa.split('-');
+                if (partes.length === 3) {
+                    return `${partes[2]}/${partes[1]} 00:00`;
+                }
+            }
+            return formatarDataHoraNotificacao(new Date());
         }
 
         function atualizarSininhoELista() {
@@ -813,12 +830,18 @@
             });
         }
 
-        function adicionarNotificacaoNaoLida(titulo, descricao) {
+        function adicionarNotificacaoNaoLida(titulo, descricao, dataHoraCustom) {
+            const chaveUnica = `${titulo}|${descricao}|${dataHoraCustom || ""}`;
+            const jaExiste = notificacoesNaoLidas.some(
+                n => `${n.titulo}|${n.descricao}|${n.dataHora}` === chaveUnica
+            );
+            if (jaExiste) return;
+
             const nova = {
                 id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
                 titulo: titulo || "Você tem um novo lançamento",
                 descricao: descricao || "Novo lançamento registrado no sistema.",
-                dataHora: formatarDataHoraNotificacao(new Date())
+                dataHora: dataHoraCustom || formatarDataHoraNotificacao(new Date())
             };
             notificacoesNaoLidas.unshift(nova);
             if (notificacoesNaoLidas.length > 100) {
@@ -908,9 +931,9 @@
             } catch (e) {}
         }
 
-        function notificarNovoLancamento(titulo, mensagem) {
+        function notificarNovoLancamento(titulo, mensagem, dataHoraLancamento) {
             const textoTitulo = titulo || "Você tem um novo lançamento";
-            adicionarNotificacaoNaoLida(textoTitulo, mensagem);
+            adicionarNotificacaoNaoLida(textoTitulo, mensagem, dataHoraLancamento);
 
             const container = document.getElementById('toastContainer');
             if (container) {
@@ -1077,13 +1100,18 @@
 
             if (typeof qtdAnterior === "number" && qtdAtual > qtdAnterior) {
                 const diferenca = qtdAtual - qtdAnterior;
-                const ultimo = listaPeriodo[qtdAtual - 1];
+                const inicioNovos = Math.max(qtdAnterior, qtdAtual - diferenca);
+                const novosItens = listaPeriodo.slice(inicioNovos);
+                const ultimo = novosItens[novosItens.length - 1] || listaPeriodo[qtdAtual - 1];
+                const dataHoraReal = obterDataHoraLancamento(ultimo);
                 const detalhe = ultimo
-                    ? `${ultimo.convenio} • NF ${ultimo.notaFiscal} • ${formatarMoeda(ultimo.vlrBruto)}`
+                    ? `${ultimo.convenio} • NF ${ultimo.notaFiscal} • Bruto ${formatarMoeda(ultimo.vlrBruto)}`
                     : `${diferenca} novo(s) lançamento(s) no período ${periodoAtual}.`;
+
                 notificarNovoLancamento(
                     "Você tem um novo lançamento",
-                    `${detalhe}${diferenca > 1 ? ` (+${diferenca} no período)` : ''}`
+                    `${detalhe}${diferenca > 1 ? ` (+${diferenca} no período)` : ''}`,
+                    dataHoraReal
                 );
             }
 
@@ -1485,8 +1513,9 @@
                 return;
             }
             let regs = obterRegistrosAtuais();
+            const idLancamento = Date.now();
             const item = {
-                id: Date.now(),
+                id: idLancamento,
                 convenio: document.getElementById('selectConvenio').value,
                 notaFiscal: document.getElementById('notaFiscal').value,
                 dataRec: document.getElementById('dataRec').value,
@@ -1501,7 +1530,8 @@
             atualizarTabelaBaixas();
             notificarNovoLancamento(
                 "Você tem um novo lançamento",
-                `${item.convenio} • NF ${item.notaFiscal} • Bruto ${formatarMoeda(item.vlrBruto)}`
+                `${item.convenio} • NF ${item.notaFiscal} • Bruto ${formatarMoeda(item.vlrBruto)}`,
+                formatarDataHoraNotificacao(new Date(idLancamento))
             );
             enviarDadosNuvem({
                 action: "salvarBaixa",
