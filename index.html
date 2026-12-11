@@ -946,7 +946,7 @@
             } catch (e) {}
         }
 
-        function notificarNovoLancamento(titulo, mensagem, dataHoraLancamento) {
+        function notificarNovoLancamento(titulo, mensagem, dataHoraLancamento, opcoes = {}) {
             const textoTitulo = titulo || "Você tem um novo lançamento";
             adicionarNotificacaoNaoLida(textoTitulo, mensagem, dataHoraLancamento);
 
@@ -967,9 +967,11 @@
                 }, 9000);
             }
 
-            tocarSomNotificacao();
+            if (!opcoes.silenciarSom) {
+                tocarSomNotificacao();
+            }
 
-            if ("Notification" in window && Notification.permission === "granted") {
+            if ("Notification" in window && Notification.permission === "granted" && !opcoes.silenciarNativa) {
                 try {
                     new Notification(textoTitulo, {
                         body: mensagem,
@@ -1114,20 +1116,21 @@
             const qtdAnterior = contagemAnteriorPorPeriodo[periodoAtual];
 
             if (typeof qtdAnterior === "number" && qtdAtual > qtdAnterior) {
-                const diferenca = qtdAtual - qtdAnterior;
-                const inicioNovos = Math.max(qtdAnterior, qtdAtual - diferenca);
-                const novosItens = listaPeriodo.slice(inicioNovos);
-                const ultimo = novosItens[novosItens.length - 1] || listaPeriodo[qtdAtual - 1];
-                const dataHoraReal = obterDataHoraLancamento(ultimo);
-                const detalhe = ultimo
-                    ? `${ultimo.convenio} • NF ${ultimo.notaFiscal} • Bruto ${formatarMoeda(ultimo.vlrBruto)}`
-                    : `${diferenca} novo(s) lançamento(s) no período ${periodoAtual}.`;
-
-                notificarNovoLancamento(
-                    "Você tem um novo lançamento",
-                    `${detalhe}${diferenca > 1 ? ` (+${diferenca} no período)` : ''}`,
-                    dataHoraReal
-                );
+                const novosItens = listaPeriodo.slice(qtdAnterior);
+                novosItens.forEach((item, idx) => {
+                    const dataHoraReal = obterDataHoraLancamento(item);
+                    const detalhe = `${item.convenio} • NF ${item.notaFiscal} • Bruto ${formatarMoeda(item.vlrBruto)}`;
+                    const isUltimo = idx === novosItens.length - 1;
+                    notificarNovoLancamento(
+                        "Você tem um novo lançamento",
+                        detalhe,
+                        dataHoraReal,
+                        {
+                            silenciarSom: !isUltimo,
+                            silenciarNativa: novosItens.length > 3 && !isUltimo
+                        }
+                    );
+                });
             }
 
             Object.keys(baseDadosBaixas).forEach(per => {
