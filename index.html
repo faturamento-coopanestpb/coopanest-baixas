@@ -737,6 +737,7 @@
 
         const STORAGE_NOTIF_KEY = "coopanest_ultimo_visto_por_periodo";
         const STORAGE_NAO_LIDAS_KEY = "coopanest_notificacoes_nao_lidas";
+        const STORAGE_PERIODOS_KEY = "coopanest_periodos_cadastrados";
 
         let contagemAnteriorPorPeriodo = {};
         try {
@@ -751,6 +752,20 @@
             if (!Array.isArray(notificacoesNaoLidas)) notificacoesNaoLidas = [];
         } catch (e) {
             notificacoesNaoLidas = [];
+        }
+
+        let periodosCadastradosLocais = [];
+        try {
+            periodosCadastradosLocais = JSON.parse(localStorage.getItem(STORAGE_PERIODOS_KEY) || "[]");
+            if (!Array.isArray(periodosCadastradosLocais)) periodosCadastradosLocais = [];
+        } catch (e) {
+            periodosCadastradosLocais = [];
+        }
+
+        function salvarPeriodosCadastradosLocal() {
+            try {
+                localStorage.setItem(STORAGE_PERIODOS_KEY, JSON.stringify(periodos));
+            } catch (e) {}
         }
 
         function salvarContagemVista() {
@@ -1038,7 +1053,7 @@
             {nome: "UNIMED", cnpj: "8680639000177", ativo: true}
         ];
 
-        let periodos = ["202610", "202611"];
+        let periodos = [...new Set(["202610", "202611", ...periodosCadastradosLocais])];
         let periodoAtual = localStorage.getItem("coopanest_periodo_ativo") || "202610";
         let baseDadosBaixas = {};
         let periodosFechados = [];
@@ -1179,6 +1194,14 @@
                                     periodosFechados = JSON.parse(json.config[i][1]);
                                 } catch(e) { periodosFechados = []; }
                             }
+                            if (json.config[i][0] === "periodosCadastrados" && json.config[i][1]) {
+                                try {
+                                    let pNuvem = JSON.parse(json.config[i][1]);
+                                    if (Array.isArray(pNuvem)) {
+                                        periodos = [...periodos, ...pNuvem];
+                                    }
+                                } catch(e) {}
+                            }
                         }
                     }
 
@@ -1253,10 +1276,11 @@
             if(!select) return;
 
             let chavesDinamicas = Object.keys(baseDadosBaixas);
-            let todos = [...periodos, ...chavesDinamicas];
+            let todos = [...periodos, ...periodosCadastradosLocais, ...chavesDinamicas, periodoAtual];
 
             periodos = [...new Set(todos.map(p => p ? p.toString().trim() : '').filter(p => p.length > 0))];
             periodos.sort().reverse();
+            salvarPeriodosCadastradosLocal();
 
             if (!periodos.includes(periodoAtual) && periodos.length > 0) {
                 periodoAtual = periodos[0];
@@ -1323,8 +1347,11 @@
                 if(!periodos.includes(novo)) {
                     periodos.push(novo);
                 }
-                mudarPeriodo(novo);
+                periodoAtual = novo;
+                localStorage.setItem("coopanest_periodo_ativo", periodoAtual);
                 inicializarPeriodos();
+                atualizarTabelaBaixas();
+                enviarDadosNuvem({ action: "salvarConfig", chave: "periodosCadastrados", valor: JSON.stringify(periodos) });
             }
         }
 
@@ -1358,10 +1385,13 @@
                 }
                 periodoAtual = proximoPeriodo;
                 localStorage.setItem("coopanest_periodo_ativo", periodoAtual);
+                salvarPeriodosCadastradosLocal();
 
                 enviarDadosNuvem({ action: "salvarConfig", chave: "periodosFechados", valor: JSON.stringify(periodosFechados) }, function() {
-                    alert(`Período ${periodoFechadoAgora} fechado com sucesso! O sistema avançou para o próximo período: ${periodoAtual}.`);
-                    carregarDadosNuvem();
+                    enviarDadosNuvem({ action: "salvarConfig", chave: "periodosCadastrados", valor: JSON.stringify(periodos) }, function() {
+                        alert(`Período ${periodoFechadoAgora} fechado com sucesso! O sistema avançou para o próximo período: ${periodoAtual}.`);
+                        carregarDadosNuvem();
+                    });
                 });
             } else {
                 alert("Senha mestre incorreta!");
