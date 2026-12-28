@@ -443,12 +443,12 @@
         }
         #tabelaBaixas th:nth-child(6),
         #tabelaBaixas td:nth-child(6) {
-            min-width: 112px;
-            width: 112px;
+            min-width: 96px;
+            width: 96px;
         }
         #tabelaBaixas select[id^="tipo_"] {
             width: 100%;
-            min-width: 104px;
+            min-width: 92px;
             box-sizing: border-box;
         }
 
@@ -1573,7 +1573,7 @@
                 dataRec: document.getElementById('dataRec').value,
                 vlrBruto: parseMoedaInput(document.getElementById('vlrBruto').value),
                 vlrLiquido: parseMoedaInput(document.getElementById('vlrLiquido').value),
-                tipo: 'Produção', cobrado: 0, recebido: 0, glosa: 0, baixado: 0, difBaixa: 0, obs: ''
+                tipo: '', cobrado: 0, recebido: 0, glosa: 0, baixado: 0, difBaixa: 0, obs: ''
             };
             regs.push(item);
             contagemAnteriorPorPeriodo[periodoAtual] = regs.length;
@@ -1711,6 +1711,7 @@
                     <td>${formatarMoeda(item.vlrLiquido)}</td>
                     <td>
                         <select id="tipo_${index}" class="input-inline" disabled>
+                            <option value="" ${!item.tipo ? 'selected' : ''}>-</option>
                             <option value="Produção" ${item.tipo === 'Produção' ? 'selected' : ''}>Produção</option>
                             <option value="Recurso" ${item.tipo === 'Recurso' ? 'selected' : ''}>Recurso</option>
                             <option value="Prod/rec" ${item.tipo === 'Prod/rec' ? 'selected' : ''}>Prod/rec</option>
