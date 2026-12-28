@@ -455,7 +455,7 @@
             }
         }
 
-        /* Mobile tipo desktop: rolagem horizontal livre, sem sticky que trava toque e com NF mais curta */
+        /* Mobile tipo desktop: rolagem horizontal livre, sem sticky que trava toque e com Convênio/NF mais curtos */
         @media (max-width: 768px) {
             body {
                 padding: 10px;
@@ -500,13 +500,22 @@
                 touch-action: pan-x pan-y;
             }
             #tabelaBaixas {
-                min-width: 920px;
+                min-width: 880px;
                 width: auto;
             }
             #tabelaBaixas th,
             #tabelaBaixas td {
                 padding: 5px 6px;
                 font-size: 11px;
+                white-space: nowrap;
+            }
+            #tabelaBaixas th:nth-child(1),
+            #tabelaBaixas td:nth-child(1) {
+                min-width: 96px;
+                max-width: 118px;
+                width: 110px;
+                overflow: hidden;
+                text-overflow: ellipsis;
                 white-space: nowrap;
             }
             #tabelaBaixas th:nth-child(2),
@@ -1795,7 +1804,7 @@
                 let corDif = item.difBaixa < 0 ? 'red' : 'green';
 
                 tr.innerHTML = `
-                    <td>${item.convenio}</td>
+                    <td title="${item.convenio}">${item.convenio}</td>
                     <td title="${item.notaFiscal}">${item.notaFiscal}</td>
                     <td>${formatarDataBR(item.dataRec)}</td>
                     <td>${formatarMoeda(item.vlrBruto)}</td>
