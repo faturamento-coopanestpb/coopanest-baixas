@@ -433,6 +433,25 @@
             font-size: 12px;
         }
 
+        /* Ajuste de largura para NF e Tipo no padrão desktop */
+        #tabelaBaixas th:nth-child(2),
+        #tabelaBaixas td:nth-child(2) {
+            max-width: 155px;
+            width: 155px;
+            word-break: break-word;
+            overflow-wrap: anywhere;
+        }
+        #tabelaBaixas th:nth-child(6),
+        #tabelaBaixas td:nth-child(6) {
+            min-width: 112px;
+            width: 112px;
+        }
+        #tabelaBaixas select[id^="tipo_"] {
+            width: 100%;
+            min-width: 104px;
+            box-sizing: border-box;
+        }
+
         /* Notificação de Novo Lançamento */
         #toastContainer {
             position: fixed;
