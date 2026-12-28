@@ -1599,7 +1599,8 @@
                 alert("Este período está fechado. Edições bloqueadas.");
                 return;
             }
-            document.getElementById(`tipo_${index}`).disabled = false;
+            const campoTipo = document.getElementById(`tipo_${index}`);
+            campoTipo.disabled = false;
             document.getElementById(`cob_${index}`).disabled = false;
             document.getElementById(`rec_${index}`).disabled = false;
             document.getElementById(`baix_${index}`).disabled = false;
@@ -1607,6 +1608,8 @@
 
             document.getElementById(`btn_edit_${index}`).style.display = 'none';
             document.getElementById(`btn_save_${index}`).style.display = 'flex';
+
+            campoTipo.focus();
         }
 
         function salvarLinha(index) {
