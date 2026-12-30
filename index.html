@@ -412,18 +412,15 @@
             align-items: start;
         }
         @media (min-width: 1201px) {
-    .dashboard-layout {
-        align-items: start;
-    }
-    .card-resumo-convenio {
-        height: 502px;
-        max-height: 502px;
-        overflow: hidden;
-    }
-}
+            .card-resumo-convenio {
+                height: 502px;
+                max-height: 502px;
+                overflow: hidden;
+            }
+        }
         @media (max-width: 1200px) {
             .dashboard-layout { grid-template-columns: 1fr; }
-            .card-resumo-convenio { height: 455px; overflow: hidden; }
+            .card-resumo-convenio { height: 502px; overflow: hidden; }
         }
         .charts-column {
             display: flex;
@@ -741,40 +738,55 @@
         </div>
     </div>
 
-    <!-- ABA 3: CADASTRO DE CONVÊNIOS -->
+    <!-- ABA 3: CADASTRO DE CONVÊNIOS (PROTEGIDA) -->
     <div id="convenios" class="tab-content">
-        <div class="card">
-            <h3 style="margin-top:0; margin-bottom:10px;">Cadastrar Novo Convênio</h3>
-            <form id="formConvenio">
-                <div class="form-group">
-                    <label>Nome do Convênio</label>
-                    <input type="text" id="covNome" required>
-                </div>
-                <div class="form-group">
-                    <label>CNPJ</label>
-                    <input type="text" id="covCNPJ" required>
-                </div>
-                <div class="form-group" style="flex-direction: row; align-items: center; gap: 10px; margin-top: 15px;">
-                    <input type="checkbox" id="covAtivo" checked style="width: 20px; height: 20px;">
-                    <label for="covAtivo" style="margin-bottom: 0; font-size: 14px; cursor: pointer;">Ativo</label>
-                </div>
-                <button type="submit" class="submit-btn">Adicionar Convênio</button>
-            </form>
+        <div class="card" id="cardLoginConvenios" style="max-width: 400px;">
+            <h3 style="margin-top:0;">Área Restrita - Gerenciar Convênios</h3>
+            <p style="font-size: 13px; color: #666;">Digite a senha de administrador para cadastrar ou alterar convênios.</p>
+            <div class="form-group">
+                <label>Senha de Administrador</label>
+                <input type="password" id="senhaAdmConveniosInput" placeholder="Senha mestre" onkeydown="if(event.key==='Enter'){event.preventDefault();verificarSenhaAdmConvenios();}">
+            </div>
+            <button type="button" class="submit-btn" onclick="verificarSenhaAdmConvenios()">Entrar</button>
         </div>
 
-        <div class="card">
-            <h3 style="margin-top:0;">Convênios Cadastrados</h3>
-            <div style="overflow-x: auto;">
-                <table id="tabelaConvenios">
-                    <thead>
-                        <tr>
-                            <th>NOME</th>
-                            <th>CNPJ</th>
-                            <th>ATIVO</th>
-                        </tr>
-                    </thead>
-                    <tbody></tbody>
-                </table>
+        <div id="cardPainelConvenios" style="display: none;">
+            <div class="card">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <h3 style="margin:0;">Cadastrar Novo Convênio</h3>
+                    <button type="button" onclick="bloquearConvenios()" style="background:#d90429; color:white; border:none; padding:4px 8px; border-radius:3px; cursor:pointer; font-size:11px;">Sair / Bloquear</button>
+                </div>
+                <form id="formConvenio">
+                    <div class="form-group">
+                        <label>Nome do Convênio</label>
+                        <input type="text" id="covNome" required>
+                    </div>
+                    <div class="form-group">
+                        <label>CNPJ</label>
+                        <input type="text" id="covCNPJ" required>
+                    </div>
+                    <div class="form-group" style="flex-direction: row; align-items: center; gap: 10px; margin-top: 15px;">
+                        <input type="checkbox" id="covAtivo" checked style="width: 20px; height: 20px;">
+                        <label for="covAtivo" style="margin-bottom: 0; font-size: 14px; cursor: pointer;">Ativo</label>
+                    </div>
+                    <button type="submit" class="submit-btn">Adicionar Convênio</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3 style="margin-top:0;">Convênios Cadastrados</h3>
+                <div style="overflow-x: auto;">
+                    <table id="tabelaConvenios">
+                        <thead>
+                            <tr>
+                                <th>NOME</th>
+                                <th>CNPJ</th>
+                                <th>ATIVO</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
@@ -1050,6 +1062,24 @@
             let partes = limpa.split('-');
             if (partes.length === 3) return `${partes[2]}/${partes[1]}/${partes[0]}`;
             return dataStr;
+        }
+
+        function verificarSenhaAdmConvenios() {
+            let digitada = document.getElementById('senhaAdmConveniosInput').value;
+            if (digitada === SENHA_MESTRE_ADM) {
+                document.getElementById('cardLoginConvenios').style.display = 'none';
+                document.getElementById('cardPainelConvenios').style.display = 'block';
+                document.getElementById('senhaAdmConveniosInput').value = '';
+                atualizarTabelaConvenios();
+            } else {
+                alert("Senha de administrador incorreta!");
+            }
+        }
+
+        function bloquearConvenios() {
+            document.getElementById('cardPainelConvenios').style.display = 'none';
+            document.getElementById('cardLoginConvenios').style.display = 'block';
+            document.getElementById('senhaAdmConveniosInput').value = '';
         }
 
         function verificarSenhaAdm() {
@@ -1735,6 +1765,7 @@
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
             if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
+            if (tabId !== 'convenios') bloquearConvenios();
             if (tabId !== 'configuracoes') bloquearConfig();
             if (tabId === 'graficos') atualizarDashboard();
             window.scrollTo({ top: 0, behavior: 'instant' });
