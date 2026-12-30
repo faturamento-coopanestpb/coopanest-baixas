@@ -1531,14 +1531,7 @@
                 periodosFechados.push(periodoFechadoAgora);
             }
 
-            let proximoPeriodo = calcularProximoPeriodo(periodoFechadoAgora);
             let avancarParaProximo = false;
-
-            if (/^\d{6}$/.test(periodoFechadoAgora)) {
-                avancarParaProximo = confirm(
-                    `Período ${periodoFechadoAgora} será fechado.\n\nDeseja criar e avançar automaticamente para o próximo período (${proximoPeriodo})?\n\nClique em Cancelar para apenas fechar ${periodoFechadoAgora} e permanecer nele.`
-                );
-            }
 
             if (avancarParaProximo) {
                 if (!periodos.includes(proximoPeriodo)) {
