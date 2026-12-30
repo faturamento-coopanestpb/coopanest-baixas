@@ -21,35 +21,51 @@
             background-color: var(--bg);
             color: var(--text);
             margin: 0;
-            padding: 20px;
+            padding: 0 20px 20px;
         }
+
+        /* Cabeçalho + Abas compactos e fixos no topo */
+        .topo-fixo {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            background-color: var(--bg);
+            padding-top: 8px;
+            padding-bottom: 8px;
+            margin: 0 -20px 12px;
+            padding-left: 20px;
+            padding-right: 20px;
+            border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+        }
+
         header {
             background-color: var(--primary);
             color: white;
-            padding: 15px 20px;
+            padding: 9px 14px;
             border-radius: 8px;
-            margin-bottom: 20px;
+            margin-bottom: 8px;
             display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 8px;
         }
-        header h1 { margin: 0; font-size: 20px; }
+        header h1 { margin: 0; font-size: 18px; line-height: 1.1; }
         .period-selector {
             background: rgba(255,255,255,0.15);
-            padding: 5px 10px;
+            padding: 3px 8px;
             border-radius: 5px;
             display: flex;
             align-items: center;
-            gap: 8px;
+            gap: 6px;
             flex-wrap: wrap;
         }
         .period-selector select, .period-selector button {
-            padding: 4px 8px;
+            padding: 3px 7px;
             border-radius: 4px;
             border: none;
-            font-size: 13px;
+            font-size: 12px;
         }
         .status-sync {
             font-size: 11px;
@@ -61,9 +77,9 @@
         /* Sininho de Notificações */
         .bell-btn {
             position: relative;
-            width: 34px;
-            height: 34px;
-            border-radius: 9px;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
             border: 1px solid rgba(255,255,255,0.28);
             background: #ffffff;
             color: #4a5568;
@@ -79,8 +95,8 @@
             transform: translateY(-1px);
         }
         .bell-btn svg {
-            width: 18px;
-            height: 18px;
+            width: 17px;
+            height: 17px;
             stroke: currentColor;
             fill: none;
             stroke-width: 2;
@@ -281,35 +297,39 @@
 
         .tabs {
             display: flex;
-            gap: 10px;
-            margin-bottom: 20px;
+            gap: 8px;
+            margin-bottom: 0;
         }
         .tab-btn {
-            padding: 10px 18px;
+            padding: 7px 14px;
             background-color: #e0e0e0;
             border: none;
             border-radius: 5px;
             cursor: pointer;
             font-weight: bold;
-            transition: 0.3s;
+            font-size: 13px;
+            transition: 0.2s;
         }
         .tab-btn.active {
             background-color: var(--secondary);
             color: white;
         }
-        .tab-content { display: none; }
+        .tab-content {
+            display: none;
+            scroll-margin-top: 112px;
+        }
         .tab-content.active { display: block; }
         .card {
             background: var(--card-bg);
-            padding: 20px;
+            padding: 16px 18px;
             border-radius: 8px;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.08);
+            margin-bottom: 14px;
         }
         form {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 12px;
+            gap: 10px;
         }
         .form-group {
             display: flex;
@@ -318,11 +338,11 @@
         label {
             font-size: 12px;
             font-weight: bold;
-            margin-bottom: 4px;
+            margin-bottom: 3px;
             color: #555;
         }
         input, select {
-            padding: 7px;
+            padding: 6px 8px;
             border: 1px solid #ccc;
             border-radius: 4px;
             font-size: 13px;
@@ -337,18 +357,18 @@
             background-color: var(--secondary);
             color: white;
             border: none;
-            padding: 10px;
-            font-size: 15px;
+            padding: 9px;
+            font-size: 14px;
             border-radius: 4px;
             cursor: pointer;
             font-weight: bold;
-            margin-top: 10px;
+            margin-top: 6px;
         }
         button.submit-btn:hover { background-color: var(--accent); }
         table {
             width: 100%;
             border-collapse: collapse;
-            margin-top: 10px;
+            margin-top: 8px;
             font-size: 12px;
         }
         th, td {
@@ -364,12 +384,12 @@
         .kpi-container {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 12px;
-            margin-bottom: 15px;
+            gap: 10px;
+            margin-bottom: 12px;
         }
         .kpi-card {
             background: var(--card-bg);
-            padding: 12px;
+            padding: 10px 12px;
             border-radius: 8px;
             box-shadow: 0 2px 4px rgba(0,0,0,0.08);
             text-align: center;
@@ -380,7 +400,7 @@
         .dashboard-layout {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 20px;
+            gap: 16px;
             align-items: stretch;
         }
         @media (max-width: 1200px) {
@@ -389,7 +409,7 @@
         .charts-column {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 14px;
         }
         .chart-box {
             background: var(--card-bg);
@@ -457,19 +477,22 @@
 
         /* Mobile tipo desktop: rolagem horizontal livre, sem sticky que trava toque e com Convênio/NF mais curtos */
         @media (max-width: 768px) {
-            body { padding: 10px; }
-            header { padding: 12px; border-radius: 10px; margin-bottom: 12px; }
-            header h1 { font-size: 18px; }
+            body { padding: 0 10px 10px; }
+            .topo-fixo {
+                margin: 0 -10px 10px;
+                padding: 8px 10px;
+            }
+            header { padding: 10px 12px; border-radius: 10px; margin-bottom: 8px; }
+            header h1 { font-size: 17px; }
             .period-selector { width: 100%; box-sizing: border-box; }
             .tabs {
                 overflow-x: auto;
                 white-space: nowrap;
-                padding-bottom: 4px;
-                gap: 8px;
-                margin-bottom: 12px;
+                padding-bottom: 2px;
+                gap: 6px;
                 -webkit-overflow-scrolling: touch;
             }
-            .tab-btn { flex: 0 0 auto; padding: 8px 14px; font-size: 12px; }
+            .tab-btn { flex: 0 0 auto; padding: 7px 12px; font-size: 12px; }
             .card { padding: 12px; border-radius: 10px; margin-bottom: 12px; }
             form { grid-template-columns: 1fr; gap: 10px; }
             .card > div:has(> table) {
@@ -547,43 +570,45 @@
         <div id="notifList" class="notif-list"></div>
     </aside>
 
-    <header>
-        <div style="display: flex; align-items: center; gap: 20px; flex-wrap: wrap;">
-            <h1>Coopanest-PB</h1>
-            <div class="period-selector">
-                <label style="color:white; margin:0; font-size:12px;">Período:</label>
-                <select id="selectPeriodo" onchange="mudarPeriodo(this.value)"></select>
-                <button type="button" onclick="criarNovoPeriodo()" style="background:var(--accent); color:white; font-weight:bold; cursor:pointer;">+ Novo</button>
-                <button type="button" onclick="fecharPeriodoAtual()" id="btnFecharPeriodo" style="background:#e76f51; color:white; font-weight:bold; cursor:pointer;" title="Fechar período com senha adm">🔒 Fechar Período</button>
-                <button type="button" onclick="abrirPeriodoAtual()" id="btnAbrirPeriodo" style="background:#2a9d8f; color:white; font-weight:bold; cursor:pointer;" title="Abrir período fechado com senha adm">🔓 Abrir Período</button>
-                <button type="button" onclick="excluirPeriodoAtual()" id="btnExcluirPeriodo" style="background:#b91c1c; color:white; font-weight:bold; cursor:pointer;" title="Excluir período sem lançamentos (com senha adm)">🗑️ Excluir</button>
+    <div class="topo-fixo">
+        <header>
+            <div style="display: flex; align-items: center; gap: 16px; flex-wrap: wrap;">
+                <h1>Coopanest-PB</h1>
+                <div class="period-selector">
+                    <label style="color:white; margin:0; font-size:12px;">Período:</label>
+                    <select id="selectPeriodo" onchange="mudarPeriodo(this.value)"></select>
+                    <button type="button" onclick="criarNovoPeriodo()" style="background:var(--accent); color:white; font-weight:bold; cursor:pointer;">+ Novo</button>
+                    <button type="button" onclick="fecharPeriodoAtual()" id="btnFecharPeriodo" style="background:#e76f51; color:white; font-weight:bold; cursor:pointer;" title="Fechar período com senha adm">🔒 Fechar Período</button>
+                    <button type="button" onclick="abrirPeriodoAtual()" id="btnAbrirPeriodo" style="background:#2a9d8f; color:white; font-weight:bold; cursor:pointer;" title="Abrir período fechado com senha adm">🔓 Abrir Período</button>
+                    <button type="button" onclick="excluirPeriodoAtual()" id="btnExcluirPeriodo" style="background:#b91c1c; color:white; font-weight:bold; cursor:pointer;" title="Excluir período sem lançamentos (com senha adm)">🗑️ Excluir</button>
+                </div>
             </div>
-        </div>
-        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-            <button type="button" id="btnPermissaoNotif" onclick="solicitarPermissaoNotificacao()" style="background:rgba(255,255,255,0.18); color:white; border:1px solid rgba(255,255,255,0.35); padding:4px 9px; border-radius:12px; font-size:11px; cursor:pointer;">🔔 Ativar Avisos</button>
-            <button type="button" id="btnSininho" class="bell-btn" title="Notificações não lidas" onclick="alternarGavetaNotificacoes()">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                    <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-                </svg>
-                <span id="badgeSininho" class="bell-badge hidden">0</span>
-            </button>
-            <span id="statusSync" class="status-sync">Sincronizando...</span>
-            <span>Gestão de Baixas</span>
-        </div>
-    </header>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="btnPermissaoNotif" onclick="solicitarPermissaoNotificacao()" style="background:rgba(255,255,255,0.18); color:white; border:1px solid rgba(255,255,255,0.35); padding:3px 9px; border-radius:12px; font-size:11px; cursor:pointer;">🔔 Ativar Avisos</button>
+                <button type="button" id="btnSininho" class="bell-btn" title="Notificações não lidas" onclick="alternarGavetaNotificacoes()">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+                        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                    </svg>
+                    <span id="badgeSininho" class="bell-badge hidden">0</span>
+                </button>
+                <span id="statusSync" class="status-sync">Sincronizando...</span>
+                <span style="font-size:12px;">Gestão de Baixas</span>
+            </div>
+        </header>
 
-    <div class="tabs">
-        <button class="tab-btn active" onclick="switchTab('lancamentos', event)">Novo Lançamento</button>
-        <button class="tab-btn" onclick="switchTab('graficos', event)">Gráficos e Indicadores</button>
-        <button class="tab-btn" onclick="switchTab('convenios', event)">Gerenciar Convênios</button>
-        <button class="tab-btn" onclick="switchTab('configuracoes', event)">Configurações</button>
+        <div class="tabs">
+            <button type="button" class="tab-btn active" onclick="switchTab('lancamentos', event)">Novo Lançamento</button>
+            <button type="button" class="tab-btn" onclick="switchTab('graficos', event)">Gráficos e Indicadores</button>
+            <button type="button" class="tab-btn" onclick="switchTab('convenios', event)">Gerenciar Convênios</button>
+            <button type="button" class="tab-btn" onclick="switchTab('configuracoes', event)">Configurações</button>
+        </div>
     </div>
 
     <!-- ABA 1: NOVO LANÇAMENTO & HISTÓRICO -->
     <div id="lancamentos" class="tab-content active">
         <div class="card" id="cardNovoLancamento">
-            <h3>Novo Lançamento de Baixa (Setor de Entrada)</h3>
+            <h3 style="margin-top:0; margin-bottom:10px;">Novo Lançamento de Baixa (Setor de Entrada)</h3>
             <form id="formInicial">
                 <div class="form-group">
                     <label>Convênio</label>
@@ -662,7 +687,7 @@
 
         <div class="dashboard-layout">
             <div class="card" style="margin-bottom:0; height:455px; display:flex; flex-direction:column; box-sizing:border-box;">
-                <h3>Resumo por Convênio</h3>
+                <h3 style="margin-top:0;">Resumo por Convênio</h3>
                 <div style="overflow-y: auto; flex-grow:1;">
                     <table id="tabelaResumo">
                         <thead>
@@ -700,7 +725,7 @@
     <!-- ABA 3: CADASTRO DE CONVÊNIOS -->
     <div id="convenios" class="tab-content">
         <div class="card">
-            <h3>Cadastrar Novo Convênio</h3>
+            <h3 style="margin-top:0; margin-bottom:10px;">Cadastrar Novo Convênio</h3>
             <form id="formConvenio">
                 <div class="form-group">
                     <label>Nome do Convênio</label>
@@ -719,7 +744,7 @@
         </div>
 
         <div class="card">
-            <h3>Convênios Cadastrados</h3>
+            <h3 style="margin-top:0;">Convênios Cadastrados</h3>
             <div style="overflow-x: auto;">
                 <table id="tabelaConvenios">
                     <thead>
@@ -738,7 +763,7 @@
     <!-- ABA 4: CONFIGURAÇÕES (PROTEGIDA) -->
     <div id="configuracoes" class="tab-content">
         <div class="card" id="cardLoginConfig" style="max-width: 400px;">
-            <h3>Área Restrita - Configurações</h3>
+            <h3 style="margin-top:0;">Área Restrita - Configurações</h3>
             <p style="font-size: 13px; color: #666;">Digite a senha de administrador para acessar as configurações.</p>
             <div class="form-group">
                 <label>Senha de Administrador</label>
@@ -1673,9 +1698,9 @@
                     <td>
                         <div class="btn-action-group">
                             ${!fechado ? `
-                                <button class="action-btn btn-edit" id="btn_edit_${index}" title="Editar" onclick="habilitarEdicao(${index})">⚙️</button>
-                                <button class="action-btn btn-save" id="btn_save_${index}" title="Salvar" onclick="salvarLinha(${index})">✅</button>
-                                <button class="action-btn btn-delete" title="Excluir" onclick="excluirLinha(${index})">❌</button>
+                                <button type="button" class="action-btn btn-edit" id="btn_edit_${index}" title="Editar" onclick="habilitarEdicao(${index})">⚙️</button>
+                                <button type="button" class="action-btn btn-save" id="btn_save_${index}" title="Salvar" onclick="salvarLinha(${index})">✅</button>
+                                <button type="button" class="action-btn btn-delete" title="Excluir" onclick="excluirLinha(${index})">❌</button>
                             ` : '<span style="font-size:10px; color:#999;">Fechado</span>'}
                         </div>
                     </td>
@@ -1693,6 +1718,7 @@
             if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
             if (tabId !== 'configuracoes') bloquearConfig();
             if (tabId === 'graficos') atualizarDashboard();
+            window.scrollTo({ top: 0, behavior: 'instant' });
         }
 
         function atualizarDashboard() {
