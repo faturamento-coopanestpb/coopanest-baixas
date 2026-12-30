@@ -457,21 +457,10 @@
 
         /* Mobile tipo desktop: rolagem horizontal livre, sem sticky que trava toque e com Convênio/NF mais curtos */
         @media (max-width: 768px) {
-            body {
-                padding: 10px;
-            }
-            header {
-                padding: 12px;
-                border-radius: 10px;
-                margin-bottom: 12px;
-            }
-            header h1 {
-                font-size: 18px;
-            }
-            .period-selector {
-                width: 100%;
-                box-sizing: border-box;
-            }
+            body { padding: 10px; }
+            header { padding: 12px; border-radius: 10px; margin-bottom: 12px; }
+            header h1 { font-size: 18px; }
+            .period-selector { width: 100%; box-sizing: border-box; }
             .tabs {
                 overflow-x: auto;
                 white-space: nowrap;
@@ -480,76 +469,27 @@
                 margin-bottom: 12px;
                 -webkit-overflow-scrolling: touch;
             }
-            .tab-btn {
-                flex: 0 0 auto;
-                padding: 8px 14px;
-                font-size: 12px;
-            }
-            .card {
-                padding: 12px;
-                border-radius: 10px;
-                margin-bottom: 12px;
-            }
-            form {
-                grid-template-columns: 1fr;
-                gap: 10px;
-            }
+            .tab-btn { flex: 0 0 auto; padding: 8px 14px; font-size: 12px; }
+            .card { padding: 12px; border-radius: 10px; margin-bottom: 12px; }
+            form { grid-template-columns: 1fr; gap: 10px; }
             .card > div:has(> table) {
                 overflow-x: auto;
                 -webkit-overflow-scrolling: touch;
                 touch-action: pan-x pan-y;
             }
-            #tabelaBaixas {
-                min-width: 880px;
-                width: auto;
+            #tabelaBaixas { min-width: 880px; width: auto; }
+            #tabelaBaixas th, #tabelaBaixas td { padding: 5px 6px; font-size: 11px; white-space: nowrap; }
+            #tabelaBaixas th:nth-child(1), #tabelaBaixas td:nth-child(1) {
+                min-width: 96px; max-width: 118px; width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
             }
-            #tabelaBaixas th,
-            #tabelaBaixas td {
-                padding: 5px 6px;
-                font-size: 11px;
-                white-space: nowrap;
+            #tabelaBaixas th:nth-child(2), #tabelaBaixas td:nth-child(2) {
+                min-width: 110px; max-width: 135px; width: 125px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
             }
-            #tabelaBaixas th:nth-child(1),
-            #tabelaBaixas td:nth-child(1) {
-                min-width: 96px;
-                max-width: 118px;
-                width: 110px;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-            }
-            #tabelaBaixas th:nth-child(2),
-            #tabelaBaixas td:nth-child(2) {
-                min-width: 110px;
-                max-width: 135px;
-                width: 125px;
-                overflow: hidden;
-                text-overflow: ellipsis;
-                white-space: nowrap;
-            }
-            #tabelaBaixas th:nth-child(6),
-            #tabelaBaixas td:nth-child(6) {
-                min-width: 96px;
-                width: 96px;
-            }
-            #tabelaBaixas select[id^="tipo_"] {
-                width: 100%;
-                min-width: 90px;
-                box-sizing: border-box;
-            }
-            #tabelaBaixas .input-inline {
-                width: 82px;
-                padding: 3px 4px;
-                font-size: 11px;
-                box-sizing: border-box;
-            }
-            .kpi-container {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 8px;
-            }
-            .notif-drawer {
-                width: 100vw;
-            }
+            #tabelaBaixas th:nth-child(6), #tabelaBaixas td:nth-child(6) { min-width: 96px; width: 96px; }
+            #tabelaBaixas select[id^="tipo_"] { width: 100%; min-width: 90px; box-sizing: border-box; }
+            #tabelaBaixas .input-inline { width: 82px; padding: 3px 4px; font-size: 11px; box-sizing: border-box; }
+            .kpi-container { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+            .notif-drawer { width: 100vw; }
         }
 
         /* Notificação de Novo Lançamento */
@@ -576,26 +516,11 @@
             gap: 12px;
             animation: slideInToast 0.25s ease-out;
         }
-        .toast-alerta strong {
-            display: block;
-            font-size: 14px;
-            color: #95d5b2;
-            margin-bottom: 4px;
-        }
-        .toast-alerta p {
-            margin: 0;
-            font-size: 12px;
-            line-height: 1.4;
-        }
+        .toast-alerta strong { display: block; font-size: 14px; color: #95d5b2; margin-bottom: 4px; }
+        .toast-alerta p { margin: 0; font-size: 12px; line-height: 1.4; }
         .toast-fechar {
-            background: transparent;
-            border: none;
-            color: #ffffff;
-            font-size: 16px;
-            font-weight: bold;
-            cursor: pointer;
-            padding: 0 4px;
-            line-height: 1;
+            background: transparent; border: none; color: #ffffff; font-size: 16px;
+            font-weight: bold; cursor: pointer; padding: 0 4px; line-height: 1;
         }
         @keyframes slideInToast {
             from { transform: translateX(30px); opacity: 0; }
@@ -862,25 +787,19 @@
         let contagemAnteriorPorPeriodo = {};
         try {
             contagemAnteriorPorPeriodo = JSON.parse(localStorage.getItem(STORAGE_NOTIF_KEY) || "{}");
-        } catch (e) {
-            contagemAnteriorPorPeriodo = {};
-        }
+        } catch (e) { contagemAnteriorPorPeriodo = {}; }
 
         let notificacoesNaoLidas = [];
         try {
             notificacoesNaoLidas = JSON.parse(localStorage.getItem(STORAGE_NAO_LIDAS_KEY) || "[]");
             if (!Array.isArray(notificacoesNaoLidas)) notificacoesNaoLidas = [];
-        } catch (e) {
-            notificacoesNaoLidas = [];
-        }
+        } catch (e) { notificacoesNaoLidas = []; }
 
         let periodosCadastradosLocais = [];
         try {
             periodosCadastradosLocais = JSON.parse(localStorage.getItem(STORAGE_PERIODOS_KEY) || "[]");
             if (!Array.isArray(periodosCadastradosLocais)) periodosCadastradosLocais = [];
-        } catch (e) {
-            periodosCadastradosLocais = [];
-        }
+        } catch (e) { periodosCadastradosLocais = []; }
 
         function normalizarListaPeriodos(lista) {
             if (!Array.isArray(lista)) return [];
@@ -898,15 +817,11 @@
         }
 
         function salvarContagemVista() {
-            try {
-                localStorage.setItem(STORAGE_NOTIF_KEY, JSON.stringify(contagemAnteriorPorPeriodo));
-            } catch (e) {}
+            try { localStorage.setItem(STORAGE_NOTIF_KEY, JSON.stringify(contagemAnteriorPorPeriodo)); } catch (e) {}
         }
 
         function salvarNotificacoesNaoLidas() {
-            try {
-                localStorage.setItem(STORAGE_NAO_LIDAS_KEY, JSON.stringify(notificacoesNaoLidas));
-            } catch (e) {}
+            try { localStorage.setItem(STORAGE_NAO_LIDAS_KEY, JSON.stringify(notificacoesNaoLidas)); } catch (e) {}
         }
 
         function formatarDataHoraNotificacao(dataObj) {
@@ -928,9 +843,7 @@
             if (item && item.dataRec) {
                 const limpa = item.dataRec.toString().split('T')[0];
                 const partes = limpa.split('-');
-                if (partes.length === 3) {
-                    return `${partes[2]}/${partes[1]} 00:00`;
-                }
+                if (partes.length === 3) return `${partes[2]}/${partes[1]} 00:00`;
             }
             return formatarDataHoraNotificacao(new Date());
         }
@@ -944,7 +857,6 @@
                 badge.textContent = qtd > 99 ? "99+" : String(qtd);
                 badge.classList.toggle('hidden', qtd === 0);
             }
-
             if (!listaEl) return;
             listaEl.innerHTML = '';
 
@@ -957,9 +869,7 @@
                 const card = document.createElement('div');
                 card.className = 'notif-item';
                 card.title = "Clique para marcar como lida";
-                card.onclick = function() {
-                    marcarNotificacaoComoLida(notif.id);
-                };
+                card.onclick = function() { marcarNotificacaoComoLida(notif.id); };
                 card.innerHTML = `
                     <span class="notif-info-icon" aria-hidden="true">i</span>
                     <div class="notif-body">
@@ -976,21 +886,15 @@
 
         function adicionarNotificacaoNaoLida(titulo, descricao, dataHoraCustom) {
             const chaveUnica = `${titulo}|${descricao}|${dataHoraCustom || ""}`;
-            const jaExiste = notificacoesNaoLidas.some(
-                n => `${n.titulo}|${n.descricao}|${n.dataHora}` === chaveUnica
-            );
-            if (jaExiste) return;
+            if (notificacoesNaoLidas.some(n => `${n.titulo}|${n.descricao}|${n.dataHora}` === chaveUnica)) return;
 
-            const nova = {
+            notificacoesNaoLidas.unshift({
                 id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
                 titulo: titulo || "Você tem um novo lançamento",
                 descricao: descricao || "Novo lançamento registrado no sistema.",
                 dataHora: dataHoraCustom || formatarDataHoraNotificacao(new Date())
-            };
-            notificacoesNaoLidas.unshift(nova);
-            if (notificacoesNaoLidas.length > 100) {
-                notificacoesNaoLidas = notificacoesNaoLidas.slice(0, 100);
-            }
+            });
+            if (notificacoesNaoLidas.length > 100) notificacoesNaoLidas = notificacoesNaoLidas.slice(0, 100);
             salvarNotificacoesNaoLidas();
             atualizarSininhoELista();
         }
@@ -1020,11 +924,8 @@
 
         function alternarGavetaNotificacoes() {
             const drawer = document.getElementById('notifDrawer');
-            if (drawer.classList.contains('open')) {
-                fecharGavetaNotificacoes();
-            } else {
-                abrirGavetaNotificacoes();
-            }
+            if (drawer.classList.contains('open')) fecharGavetaNotificacoes();
+            else abrirGavetaNotificacoes();
         }
 
         function atualizarBotaoNotificacao() {
@@ -1091,22 +992,11 @@
                     <button type="button" class="toast-fechar" title="Fechar aviso" onclick="this.parentElement.remove()">×</button>
                 `;
                 container.appendChild(toast);
-                setTimeout(() => {
-                    if (toast.parentElement) toast.remove();
-                }, 9000);
+                setTimeout(() => { if (toast.parentElement) toast.remove(); }, 9000);
             }
-
-            if (!opcoes.silenciarSom) {
-                tocarSomNotificacao();
-            }
-
+            if (!opcoes.silenciarSom) tocarSomNotificacao();
             if ("Notification" in window && Notification.permission === "granted" && !opcoes.silenciarNativa) {
-                try {
-                    new Notification(textoTitulo, {
-                        body: mensagem,
-                        icon: "favicon.png?v=5"
-                    });
-                } catch (e) {}
+                try { new Notification(textoTitulo, { body: mensagem, icon: "favicon.png?v=5" }); } catch (e) {}
             }
         }
 
@@ -1114,9 +1004,7 @@
             if (!dataStr) return '';
             let limpa = dataStr.toString().split('T')[0];
             let partes = limpa.split('-');
-            if (partes.length === 3) {
-                return `${partes[2]}/${partes[1]}/${partes[0]}`;
-            }
+            if (partes.length === 3) return `${partes[2]}/${partes[1]}/${partes[0]}`;
             return dataStr;
         }
 
@@ -1210,10 +1098,7 @@
             let valStr = input.value;
             let negativo = valStr.includes('-');
             let v = valStr.replace(/\D/g, '');
-            if (v === '') {
-                input.value = negativo ? '-' : '';
-                return;
-            }
+            if (v === '') { input.value = negativo ? '-' : ''; return; }
             v = (parseInt(v, 10) / 100).toFixed(2) + '';
             v = v.replace('.', ',');
             v = v.replace(/(\d)(?=(\d{3})+(?!\d))/g, '$1.');
@@ -1227,8 +1112,7 @@
         function usuarioEstaEditandoLinha() {
             let elementoAtivo = document.activeElement;
             return Boolean(
-                elementoAtivo &&
-                elementoAtivo.id &&
+                elementoAtivo && elementoAtivo.id &&
                 (
                     elementoAtivo.id.startsWith('cob_') ||
                     elementoAtivo.id.startsWith('rec_') ||
@@ -1251,31 +1135,19 @@
                     const detalhe = `${item.convenio} • NF ${item.notaFiscal} • Bruto ${formatarMoeda(item.vlrBruto)}`;
                     const isUltimo = idx === novosItens.length - 1;
                     notificarNovoLancamento(
-                        "Você tem um novo lançamento",
-                        detalhe,
-                        dataHoraReal,
-                        {
-                            silenciarSom: !isUltimo,
-                            silenciarNativa: novosItens.length > 3 && !isUltimo
-                        }
+                        "Você tem um novo lançamento", detalhe, dataHoraReal,
+                        { silenciarSom: !isUltimo, silenciarNativa: novosItens.length > 3 && !isUltimo }
                     );
                 });
             }
-
-            Object.keys(baseDadosBaixas).forEach(per => {
-                contagemAnteriorPorPeriodo[per] = baseDadosBaixas[per].length;
-            });
+            Object.keys(baseDadosBaixas).forEach(per => { contagemAnteriorPorPeriodo[per] = baseDadosBaixas[per].length; });
             salvarContagemVista();
         }
 
         function carregarDadosNuvem() {
             if (API_URL.includes("SUA_URL_DO_GOOGLE_APPS_SCRIPT_AQUI")) {
                 document.getElementById('statusSync').innerText = "Modo Local";
-                ordenarConvenios();
-                inicializarPeriodos();
-                carregarSelectConvenios();
-                atualizarTabelaConvenios();
-                atualizarTabelaBaixas();
+                ordenarConvenios(); inicializarPeriodos(); carregarSelectConvenios(); atualizarTabelaConvenios(); atualizarTabelaBaixas();
                 return;
             }
 
@@ -1293,11 +1165,7 @@
                             if (per) {
                                 if (!baseDadosBaixas[per]) baseDadosBaixas[per] = [];
                                 periodosDasBaixas.push(per);
-                            }
-
-                            let dataLimpa = r[4] ? r[4].toString().split('T')[0] : '';
-
-                            if (per) {
+                                let dataLimpa = r[4] ? r[4].toString().split('T')[0] : '';
                                 baseDadosBaixas[per].push({
                                     id: r[1], convenio: r[2], notaFiscal: r[3], dataRec: dataLimpa,
                                     vlrBruto: parseFloat(r[5])||0, vlrLiquido: parseFloat(r[6])||0,
@@ -1322,21 +1190,14 @@
 
                     if (json.config && json.config.length > 1) {
                         for (let i = 1; i < json.config.length; i++) {
-                            if (json.config[i][0] === "senhaExclusao" && json.config[i][1]) {
-                                senhaExclusao = json.config[i][1].toString().trim();
-                            }
+                            if (json.config[i][0] === "senhaExclusao" && json.config[i][1]) senhaExclusao = json.config[i][1].toString().trim();
                             if (json.config[i][0] === "periodosFechados" && json.config[i][1]) {
-                                try {
-                                    periodosFechados = JSON.parse(json.config[i][1]);
-                                } catch(e) { periodosFechados = []; }
+                                try { periodosFechados = JSON.parse(json.config[i][1]); } catch(e) { periodosFechados = []; }
                             }
                             if (json.config[i][0] === "periodosCadastrados" && json.config[i][1]) {
                                 try {
                                     let pNuvem = JSON.parse(json.config[i][1]);
-                                    if (Array.isArray(pNuvem)) {
-                                        periodosDaNuvem = pNuvem;
-                                        temConfigPeriodosNuvem = true;
-                                    }
+                                    if (Array.isArray(pNuvem)) { periodosDaNuvem = pNuvem; temConfigPeriodosNuvem = true; }
                                 } catch(e) {}
                             }
                         }
@@ -1350,9 +1211,7 @@
                     inicializarPeriodos();
                     carregarSelectConvenios();
                     atualizarTabelaConvenios();
-                    if (!usuarioEstaEditandoLinha()) {
-                        atualizarTabelaBaixas();
-                    }
+                    if (!usuarioEstaEditandoLinha()) atualizarTabelaBaixas();
                     document.getElementById('statusSync').innerText = "Sincronizado";
                 } catch (err) {
                     console.error(err);
@@ -1366,9 +1225,7 @@
             let script = document.createElement('script');
             script.id = 'jsonpScript';
             script.src = `${API_URL}?action=carregarTudo&callback=processarDadosCarregados`;
-            script.onerror = function() {
-                document.getElementById('statusSync').innerText = "Erro ao Sincronizar";
-            };
+            script.onerror = function() { document.getElementById('statusSync').innerText = "Erro ao Sincronizar"; };
             document.body.appendChild(script);
         }
 
@@ -1377,8 +1234,7 @@
                 if (callbackAposSucesso) callbackAposSucesso();
                 return;
             }
-
-            window.processarRespostaEnvio = function(res) {
+            window.processarRespostaEnvio = function() {
                 document.getElementById('statusSync').innerText = "Sincronizado";
                 if (callbackAposSucesso) callbackAposSucesso();
             };
@@ -1387,16 +1243,9 @@
             params.append('action', payload.action);
             if (payload.id) params.append('id', payload.id);
             if (payload.periodo) params.append('periodo', payload.periodo);
-            if (payload.item) {
-                for (let k in payload.item) {
-                    params.append(k, payload.item[k]);
-                }
-            }
+            if (payload.item) { for (let k in payload.item) params.append(k, payload.item[k]); }
             if (payload.lista) params.append('lista', JSON.stringify(payload.lista));
-            if (payload.chave) {
-                params.append('chave', payload.chave);
-                params.append('valor', payload.valor);
-            }
+            if (payload.chave) { params.append('chave', payload.chave); params.append('valor', payload.valor); }
             params.append('callback', 'processarRespostaEnvio');
 
             let scriptAntigo = document.getElementById('jsonpSendScript');
@@ -1416,18 +1265,13 @@
             const select = document.getElementById('selectPeriodo');
             if (!select) return;
 
-            let chavesDinamicas = Object.keys(baseDadosBaixas);
-            let todos = [...periodos, ...chavesDinamicas];
-            if (todos.length === 0) {
-                todos = ["202610", "202611"];
-            }
+            let todos = [...periodos, ...Object.keys(baseDadosBaixas)];
+            if (todos.length === 0) todos = ["202610", "202611"];
 
             periodos = normalizarListaPeriodos(todos);
             salvarPeriodosCadastradosLocal();
 
-            if (!periodos.includes(periodoAtual) && periodos.length > 0) {
-                periodoAtual = periodos[0];
-            }
+            if (!periodos.includes(periodoAtual) && periodos.length > 0) periodoAtual = periodos[0];
 
             select.innerHTML = '';
             periodos.forEach(p => {
@@ -1448,31 +1292,17 @@
             let formNovo = document.getElementById('cardNovoLancamento');
 
             if (fechado) {
-                if (badge) {
-                    badge.innerText = "Status: FECHADO 🔒";
-                    badge.style.background = "#f8d7da";
-                    badge.style.color = "#721c24";
-                }
+                if (badge) { badge.innerText = "Status: FECHADO 🔒"; badge.style.background = "#f8d7da"; badge.style.color = "#721c24"; }
                 if (formNovo) formNovo.style.opacity = "0.6";
-                document.getElementById('btnSalvarLancamento').disabled = true;
-                document.getElementById('selectConvenio').disabled = true;
-                document.getElementById('notaFiscal').disabled = true;
-                document.getElementById('dataRec').disabled = true;
-                document.getElementById('vlrBruto').disabled = true;
-                document.getElementById('vlrLiquido').disabled = true;
+                ['btnSalvarLancamento', 'selectConvenio', 'notaFiscal', 'dataRec', 'vlrBruto', 'vlrLiquido'].forEach(id => {
+                    document.getElementById(id).disabled = true;
+                });
             } else {
-                if (badge) {
-                    badge.innerText = "Status: Aberto";
-                    badge.style.background = "#d4edda";
-                    badge.style.color = "#155724";
-                }
+                if (badge) { badge.innerText = "Status: Aberto"; badge.style.background = "#d4edda"; badge.style.color = "#155724"; }
                 if (formNovo) formNovo.style.opacity = "1";
-                document.getElementById('btnSalvarLancamento').disabled = false;
-                document.getElementById('selectConvenio').disabled = false;
-                document.getElementById('notaFiscal').disabled = false;
-                document.getElementById('dataRec').disabled = false;
-                document.getElementById('vlrBruto').disabled = false;
-                document.getElementById('vlrLiquido').disabled = false;
+                ['btnSalvarLancamento', 'selectConvenio', 'notaFiscal', 'dataRec', 'vlrBruto', 'vlrLiquido'].forEach(id => {
+                    document.getElementById(id).disabled = false;
+                });
             }
         }
 
@@ -1485,20 +1315,17 @@
 
         function criarNovoPeriodo() {
             let novo = prompt("Digite o novo período no formato AAAAMM (Ex: 202612):");
-            if (novo) {
-                novo = novo.trim();
-                if (!novo) return;
-                if (!periodos.includes(novo)) {
-                    periodos.push(novo);
-                }
-                periodos = normalizarListaPeriodos(periodos);
-                periodoAtual = novo;
-                localStorage.setItem("coopanest_periodo_ativo", periodoAtual);
-                salvarPeriodosCadastradosLocal();
-                inicializarPeriodos();
-                atualizarTabelaBaixas();
-                enviarDadosNuvem({ action: "salvarConfig", chave: "periodosCadastrados", valor: JSON.stringify(periodos) });
-            }
+            if (!novo) return;
+            novo = novo.trim();
+            if (!novo) return;
+            if (!periodos.includes(novo)) periodos.push(novo);
+            periodos = normalizarListaPeriodos(periodos);
+            periodoAtual = novo;
+            localStorage.setItem("coopanest_periodo_ativo", periodoAtual);
+            salvarPeriodosCadastradosLocal();
+            inicializarPeriodos();
+            atualizarTabelaBaixas();
+            enviarDadosNuvem({ action: "salvarConfig", chave: "periodosCadastrados", valor: JSON.stringify(periodos) });
         }
 
         function fecharPeriodoAtual() {
@@ -1514,9 +1341,7 @@
             }
 
             let periodoFechadoAgora = periodoAtual;
-            if (!periodosFechados.includes(periodoFechadoAgora)) {
-                periodosFechados.push(periodoFechadoAgora);
-            }
+            if (!periodosFechados.includes(periodoFechadoAgora)) periodosFechados.push(periodoFechadoAgora);
 
             periodos = normalizarListaPeriodos(periodos);
             localStorage.setItem("coopanest_periodo_ativo", periodoAtual);
@@ -1539,9 +1364,7 @@
             if (senha === null) return;
             if (senha.trim() === SENHA_MESTRE_ADM) {
                 let index = periodosFechados.indexOf(periodoAtual);
-                if (index > -1) {
-                    periodosFechados.splice(index, 1);
-                }
+                if (index > -1) periodosFechados.splice(index, 1);
 
                 enviarDadosNuvem({ action: "salvarConfig", chave: "periodosFechados", valor: JSON.stringify(periodosFechados) }, function() {
                     alert(`Período ${periodoAtual} reaberto com sucesso para ajustes!`);
@@ -1558,21 +1381,17 @@
                 alert(`Não é possível excluir o período "${periodoAtual}" porque ele possui ${regs.length} lançamento(s) vinculado(s).`);
                 return;
             }
-
             if (periodos.length <= 1) {
                 alert("Você não pode excluir o único período cadastrado no sistema.");
                 return;
             }
-
             const senha = prompt(`Para EXCLUIR o período vazio "${periodoAtual}", digite a senha mestre de administrador:`);
             if (senha === null) return;
             if (senha.trim() !== SENHA_MESTRE_ADM) {
                 alert("Senha mestre incorreta!");
                 return;
             }
-
-            const confirmacao = confirm(`Tem certeza absoluta que deseja excluir o período "${periodoAtual}"?`);
-            if (!confirmacao) return;
+            if (!confirm(`Tem certeza absoluta que deseja excluir o período "${periodoAtual}"?`)) return;
 
             const alvo = periodoAtual;
             periodos = normalizarListaPeriodos(periodos.filter(p => p !== alvo));
@@ -1617,7 +1436,6 @@
             let sel = document.getElementById('selectReabrirPeriodo');
             if (!sel || periodosFechados.length === 0) return;
             let periodoAlvo = sel.value;
-
             let index = periodosFechados.indexOf(periodoAlvo);
             if (index > -1) {
                 periodosFechados.splice(index, 1);
@@ -1637,9 +1455,7 @@
         function carregarSelectConvenios() {
             const select = document.getElementById('selectConvenio');
             if (!select) return;
-
-            let convenioSelecionadoAntes = select.value;
-
+            let antes = select.value;
             select.innerHTML = '';
             ordenarConvenios();
             let unicos = {};
@@ -1650,16 +1466,12 @@
                 opt.textContent = c.nome;
                 select.appendChild(opt);
             });
-
-            if (convenioSelecionadoAntes && select.querySelector(`option[value="${convenioSelecionadoAntes}"]`)) {
-                select.value = convenioSelecionadoAntes;
-            }
+            if (antes && select.querySelector(`option[value="${antes}"]`)) select.value = antes;
         }
 
         function atualizarTabelaConvenios() {
             const tbody = document.querySelector('#tabelaConvenios tbody');
             if (!tbody) return;
-
             ordenarConvenios();
             tbody.innerHTML = '';
             listaConvenios.forEach((c, index) => {
@@ -1683,12 +1495,11 @@
 
         document.getElementById('formConvenio').addEventListener('submit', function(e) {
             e.preventDefault();
-            const novo = {
+            listaConvenios.push({
                 nome: document.getElementById('covNome').value.toUpperCase(),
                 cnpj: document.getElementById('covCNPJ').value,
                 ativo: document.getElementById('covAtivo').checked
-            };
-            listaConvenios.push(novo);
+            });
             ordenarConvenios();
             carregarSelectConvenios();
             atualizarTabelaConvenios();
@@ -1738,11 +1549,7 @@
                 `${item.convenio} • NF ${item.notaFiscal} • Bruto ${formatarMoeda(item.vlrBruto)}`,
                 formatarDataHoraNotificacao(new Date(idLancamento))
             );
-            enviarDadosNuvem({
-                action: "salvarBaixa",
-                periodo: periodoAtual,
-                item: item
-            }, function() {
+            enviarDadosNuvem({ action: "salvarBaixa", periodo: periodoAtual, item: item }, function() {
                 carregarDadosNuvem();
             });
         });
@@ -1758,7 +1565,6 @@
             const difBaixa = baixado - vlrBruto;
 
             document.getElementById(`glosa_${index}`).innerText = formatarMoeda(glosa);
-
             let difEl = document.getElementById(`dif_${index}`);
             if (difEl) {
                 difEl.innerText = formatarMoeda(difBaixa);
@@ -1773,14 +1579,11 @@
             }
             const campoTipo = document.getElementById(`tipo_${index}`);
             campoTipo.disabled = false;
-            document.getElementById(`cob_${index}`).disabled = false;
-            document.getElementById(`rec_${index}`).disabled = false;
-            document.getElementById(`baix_${index}`).disabled = false;
-            document.getElementById(`obs_${index}`).disabled = false;
-
+            ['cob_', 'rec_', 'baix_', 'obs_'].forEach(prefix => {
+                document.getElementById(`${prefix}${index}`).disabled = false;
+            });
             document.getElementById(`btn_edit_${index}`).style.display = 'none';
             document.getElementById(`btn_save_${index}`).style.display = 'flex';
-
             campoTipo.focus();
         }
 
@@ -1795,11 +1598,7 @@
             let obsVal = document.getElementById(`obs_${index}`).value;
             regs[index].obs = (obsVal && obsVal !== 'undefined') ? obsVal : '';
 
-            enviarDadosNuvem({
-                action: "salvarBaixa",
-                periodo: periodoAtual,
-                item: regs[index]
-            }, function() {
+            enviarDadosNuvem({ action: "salvarBaixa", periodo: periodoAtual, item: regs[index] }, function() {
                 alert('Baixa atualizada e salva na nuvem com sucesso!');
                 carregarDadosNuvem();
             });
@@ -1814,10 +1613,8 @@
                 alert("Nenhuma senha de exclusão foi configurada ou sincronizada ainda. Vá na aba Configurações e cadastre uma senha.");
                 return;
             }
-
             let senhaDigitada = prompt("Deseja mesmo excluir? Digite a senha de segurança:");
             if (senhaDigitada === null) return;
-
             if (senhaDigitada.trim() === senhaExclusao.trim()) {
                 let regs = obterRegistrosAtuais();
                 let itemId = regs[index].id;
@@ -1835,22 +1632,18 @@
 
         function formatarValorInput(valor) {
             if (valor === undefined || valor === null || isNaN(valor)) return '';
-            let absVal = Math.abs(valor).toLocaleString('pt-BR', {minimumFractionDigits: 2});
+            let absVal = Math.abs(valor).toLocaleString('pt-BR', { minimumFractionDigits: 2 });
             return valor < 0 ? '-' + absVal : absVal;
         }
 
         function atualizarTabelaBaixas() {
             let regs = obterRegistrosAtuais();
             const tbody = document.querySelector('#tabelaBaixas tbody');
-            if (!tbody) return;
-
-            if (usuarioEstaEditandoLinha()) {
-                return;
-            }
+            if (!tbody || usuarioEstaEditandoLinha()) return;
 
             let fechado = periodosFechados.includes(periodoAtual);
-
             tbody.innerHTML = '';
+
             regs.forEach((item, index) => {
                 const tr = document.createElement('tr');
                 let obsStr = (item.obs && item.obs !== 'undefined') ? item.obs : '';
@@ -1897,44 +1690,29 @@
             document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
             document.getElementById(tabId).classList.add('active');
-            if (evt && evt.currentTarget) {
-                evt.currentTarget.classList.add('active');
-            }
-
-            if (tabId !== 'configuracoes') {
-                bloquearConfig();
-            }
-
+            if (evt && evt.currentTarget) evt.currentTarget.classList.add('active');
+            if (tabId !== 'configuracoes') bloquearConfig();
             if (tabId === 'graficos') atualizarDashboard();
         }
 
         function atualizarDashboard() {
             let regs = obterRegistrosAtuais();
-            let totalBrutoGeral = 0;
-            let totalBaixadoGeral = 0;
-            let totalDifGeral = 0;
+            let totalBrutoGeral = 0, totalBaixadoGeral = 0, totalDifGeral = 0;
             let resumoMap = {};
 
-            listaConvenios.forEach(c => {
-                resumoMap[c.nome] = { vlrBruto: 0, recebido: 0, baixado: 0 };
-            });
+            listaConvenios.forEach(c => { resumoMap[c.nome] = { vlrBruto: 0, recebido: 0, baixado: 0 }; });
 
             regs.forEach(r => {
                 if (!resumoMap[r.convenio]) resumoMap[r.convenio] = { vlrBruto: 0, recebido: 0, baixado: 0 };
-
                 let valorRecEfetivo = (r.recebido !== 0 || r.cobrado !== 0) ? r.recebido : r.vlrLiquido;
-
                 resumoMap[r.convenio].vlrBruto += r.vlrBruto;
                 resumoMap[r.convenio].recebido += valorRecEfetivo;
                 resumoMap[r.convenio].baixado += r.baixado;
-
                 totalBrutoGeral += r.vlrBruto;
                 totalBaixadoGeral += r.baixado;
             });
 
-            let totalRecebidoGeral = 0;
-            Object.values(resumoMap).forEach(item => { totalRecebidoGeral += item.recebido; });
-
+            let totalRecebidoGeral = Object.values(resumoMap).reduce((acc, item) => acc + item.recebido, 0);
             let pctGeral = totalRecebidoGeral !== 0 ? (totalBaixadoGeral / totalRecebidoGeral) * 100 : 0;
 
             document.getElementById('kpiRecebido').innerText = formatarMoeda(totalBrutoGeral);
@@ -1945,9 +1723,7 @@
             if (!tbody) return;
             tbody.innerHTML = '';
 
-            let labelsChart = [];
-            let dataRecChart = [];
-            let dataBaixChart = [];
+            let labelsChart = [], dataRecChart = [], dataBaixChart = [];
 
             Object.keys(resumoMap).forEach(key => {
                 const item = resumoMap[key];
@@ -1978,35 +1754,24 @@
             if (chartRecInstance) chartRecInstance.destroy();
             if (chartBaixInstance) chartBaixInstance.destroy();
 
-            const ctxRec = document.getElementById('chartRecebido').getContext('2d');
-            chartRecInstance = new Chart(ctxRec, {
+            const palette = ['#1b4332', '#2d6a4f', '#52b788', '#74c69d', '#95d5b2', '#b7e4c7', '#d8f3dc'];
+            chartRecInstance = new Chart(document.getElementById('chartRecebido').getContext('2d'), {
                 type: 'doughnut',
-                data: {
-                    labels: labelsChart,
-                    datasets: [{ data: dataRecChart, backgroundColor: ['#1b4332', '#2d6a4f', '#52b788', '#74c69d', '#95d5b2', '#b7e4c7', '#d8f3dc'] }]
-                },
+                data: { labels: labelsChart, datasets: [{ data: dataRecChart, backgroundColor: palette }] },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
             });
-
-            const ctxBaix = document.getElementById('chartBaixado').getContext('2d');
-            chartBaixInstance = new Chart(ctxBaix, {
+            chartBaixInstance = new Chart(document.getElementById('chartBaixado').getContext('2d'), {
                 type: 'doughnut',
-                data: {
-                    labels: labelsChart,
-                    datasets: [{ data: dataBaixChart, backgroundColor: ['#1b4332', '#2d6a4f', '#52b788', '#74c69d', '#95d5b2', '#b7e4c7', '#d8f3dc'] }]
-                },
+                data: { labels: labelsChart, datasets: [{ data: dataBaixChart, backgroundColor: palette }] },
                 options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } } }
             });
         }
 
-        // Inicializar com segurança
         atualizarBotaoNotificacao();
         atualizarSininhoELista();
         carregarDadosNuvem();
         setInterval(function() {
-            if (!document.hidden) {
-                carregarDadosNuvem();
-            }
+            if (!document.hidden) carregarDadosNuvem();
         }, 25000);
     </script>
 </body>
