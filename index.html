@@ -628,10 +628,10 @@
             <div class="period-selector">
                 <label style="color:white; margin:0; font-size:12px;">Período:</label>
                 <select id="selectPeriodo" onchange="mudarPeriodo(this.value)"></select>
-                <button onclick="criarNovoPeriodo()" style="background:var(--accent); color:white; font-weight:bold; cursor:pointer;">+ Novo</button>
-                <button onclick="fecharPeriodoAtual()" id="btnFecharPeriodo" style="background:#e76f51; color:white; font-weight:bold; cursor:pointer;" title="Fechar período com senha adm">🔒 Fechar Período</button>
-                <button onclick="abrirPeriodoAtual()" id="btnAbrirPeriodo" style="background:#2a9d8f; color:white; font-weight:bold; cursor:pointer;" title="Abrir período fechado com senha adm">🔓 Abrir Período</button>
-                <button onclick="excluirPeriodoAtual()" id="btnExcluirPeriodo" style="background:#b91c1c; color:white; font-weight:bold; cursor:pointer;" title="Excluir período vazio com senha adm">🗑️ Excluir</button>
+                <button type="button" onclick="criarNovoPeriodo()" style="background:var(--accent); color:white; font-weight:bold; cursor:pointer;">+ Novo</button>
+                <button type="button" onclick="fecharPeriodoAtual()" id="btnFecharPeriodo" style="background:#e76f51; color:white; font-weight:bold; cursor:pointer;" title="Fechar período com senha adm">🔒 Fechar Período</button>
+                <button type="button" onclick="abrirPeriodoAtual()" id="btnAbrirPeriodo" style="background:#2a9d8f; color:white; font-weight:bold; cursor:pointer;" title="Abrir período fechado com senha adm">🔓 Abrir Período</button>
+                <button type="button" onclick="excluirPeriodoAtual()" id="btnExcluirPeriodo" style="background:#b91c1c; color:white; font-weight:bold; cursor:pointer;" title="Excluir período sem lançamentos (com senha adm)">🗑️ Excluir</button>
             </div>
         </div>
         <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
@@ -1342,8 +1342,6 @@
                         }
                     }
 
-                    // Se a nuvem já tem periodosCadastrados, respeita a nuvem + períodos com lançamentos;
-                    // caso contrário, mescla locais + baixas.
                     periodos = temConfigPeriodosNuvem
                         ? normalizarListaPeriodos([...periodosDaNuvem, ...periodosDasBaixas])
                         : normalizarListaPeriodos([...periodos, ...periodosCadastradosLocais, ...periodosDasBaixas]);
@@ -1503,17 +1501,6 @@
             }
         }
 
-        function calcularProximoPeriodo(AAAAMM) {
-            let ano = parseInt(AAAAMM.substring(0, 4), 10);
-            let mes = parseInt(AAAAMM.substring(4, 6), 10);
-            mes++;
-            if (mes > 12) {
-                mes = 1;
-                ano++;
-            }
-            return "" + ano + (mes < 10 ? "0" + mes : mes);
-        }
-
         function fecharPeriodoAtual() {
             if (periodosFechados.includes(periodoAtual)) {
                 alert("Este período já está fechado!");
@@ -1531,26 +1518,13 @@
                 periodosFechados.push(periodoFechadoAgora);
             }
 
-            let avancarParaProximo = false;
-
-            if (avancarParaProximo) {
-                if (!periodos.includes(proximoPeriodo)) {
-                    periodos.push(proximoPeriodo);
-                }
-                periodoAtual = proximoPeriodo;
-            }
-
             periodos = normalizarListaPeriodos(periodos);
             localStorage.setItem("coopanest_periodo_ativo", periodoAtual);
             salvarPeriodosCadastradosLocal();
 
             enviarDadosNuvem({ action: "salvarConfig", chave: "periodosFechados", valor: JSON.stringify(periodosFechados) }, function() {
                 enviarDadosNuvem({ action: "salvarConfig", chave: "periodosCadastrados", valor: JSON.stringify(periodos) }, function() {
-                    if (avancarParaProximo) {
-                        alert(`Período ${periodoFechadoAgora} fechado com sucesso! O sistema avançou para ${periodoAtual}.`);
-                    } else {
-                        alert(`Período ${periodoFechadoAgora} fechado com sucesso! Você permaneceu em ${periodoAtual}.`);
-                    }
+                    alert(`Período ${periodoFechadoAgora} fechado com sucesso!`);
                     carregarDadosNuvem();
                 });
             });
@@ -1597,7 +1571,7 @@
                 return;
             }
 
-            const confirmacao = confirm(`Tem certeza absoluta que deseja excluir o período "${periodoAtual}" da lista e da nuvem?`);
+            const confirmacao = confirm(`Tem certeza absoluta que deseja excluir o período "${periodoAtual}"?`);
             if (!confirmacao) return;
 
             const alvo = periodoAtual;
